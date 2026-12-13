@@ -12,6 +12,7 @@ class Map:
         self.MapSize = pr.Vector2(self.Data["size_x"], self.Data["size_y"])
         self.PartSize = self.GetPartSize()
         self.Parts = self.GetParts()
+        self.Hitboxes = self.GetHitboxes()
 
     def LoadData(self):
         data = None
@@ -33,5 +34,44 @@ class Map:
                     parts.append(
                         pr.Rectangle(self.PartSize.x * x, self.PartSize.y * y, self.PartSize.x, self.PartSize.y)
                     )
-        print(parts[0].height)
+                else:
+                    parts.append(None)
         return parts
+
+    def GetHitboxes(self):
+        hitboxes = [[], [], [], []]
+        for part in self.Parts:
+            if not part:
+                continue
+
+            index = self.Parts.index(part)
+            x = 0
+            y = 0
+            while index - self.MapSize.y >= self.MapSize.y:
+                index -= self.MapSize.y
+                x += 1
+            if index >= self.MapSize.y:
+                index -= self.MapSize.y
+                x += 1
+            y = int(index)
+
+            left_wall = pr.Rectangle(part.x, part.y, self.PartSize.x / 10, self.PartSize.y)
+            right_wall = pr.Rectangle(
+                part.x + self.PartSize.x - self.PartSize.x / 10, part.y, self.PartSize.x / 10, self.PartSize.y
+            )
+            top_wall = pr.Rectangle(part.x, part.y, self.PartSize.x, self.PartSize.y / 10)
+            bottom_wall = pr.Rectangle(
+                part.x, part.y + self.PartSize.y - self.PartSize.y / 10, self.PartSize.x, self.PartSize.y / 10
+            )
+
+            if x > 0 and self.MapData[y][x - 1] != 1:
+                hitboxes[0].append(left_wall)
+                print(1)
+            if x + 1 < self.MapSize.x and self.MapData[y][x + 1] != 1:
+                hitboxes[2].append(right_wall)
+            if y > 0 and self.MapData[y - 1][x] != 1:
+                hitboxes[1].append(top_wall)
+            if y + 1 < self.MapSize.y and self.MapData[y + 1][x] != 1:
+                hitboxes[3].append(bottom_wall)
+
+        return hitboxes

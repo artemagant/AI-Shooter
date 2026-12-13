@@ -34,6 +34,6 @@ uv run tests
 - [ ] Training Loop
     - [ ] Create different types of scripted enemys for model's learning
         > [!NOTE]
-        > Think of different types of enemys
+        > Think of different types of enemys and theirs behavior
     - [ ] Train it
 

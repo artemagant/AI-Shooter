@@ -18,11 +18,22 @@ class PlayerLike(Entity):
         self.BulletColor = bullet_color
         self.BulletSpeed = bullet_speed
 
+    def GetCenter(self):
+        return pr.Vector2(self.Rect.x + self.Rect.width / 2, self.Rect.y + self.Rect.height / 2)
+
+    def GetRadius(self):
+        return self.Rect.width / 3
+
     def Shoot(self, direction) -> Bullet | None:
         if self.Couldown <= 0:
             self.Couldown = self.ShootingCouldown
             return Bullet(
-                pr.Rectangle(self.Rect.x, self.Rect.y, self.BulletSize.x, self.BulletSize.y),
+                pr.Rectangle(
+                    self.Rect.x + self.Rect.width / 2 - self.BulletSize.x / 2,
+                    self.Rect.y + self.Rect.height / 2 - self.BulletSize.y / 2,
+                    self.BulletSize.x,
+                    self.BulletSize.y,
+                ),
                 self.BulletSpeed,
                 self.BulletColor,
                 self.FPS,
