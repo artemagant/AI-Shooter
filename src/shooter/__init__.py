@@ -3,20 +3,28 @@ import pyray as pr
 from .player import Player
 
 fps = 60
+window_size = pr.Vector2(800, 450)
 
 player_rect = pr.Rectangle(10, 10, 25, 25)
 player: Player = Player(
     rect=player_rect,
     speed=5,
     color=pr.WHITE,
+    fps=fps,
     shooting_couldown=0.5,
     max_hp=100,
     damage=10,
     bullet_size=pr.Vector2(10, 10),
     bullet_color=pr.WHITE,
     bullet_speed=10,
-    fps=fps,
 )
+
+walls = [
+    pr.Rectangle(0 - 10, 0 - 10, 10, window_size.y + 20),
+    pr.Rectangle(0 - 10, 0 - 10, window_size.x + 20, 10),
+    pr.Rectangle(0 - 10, window_size.y, window_size.x + 20, 10),
+    pr.Rectangle(window_size.x, 0 - 10, 10, window_size.y + 20),
+]
 
 
 def main() -> None:
@@ -28,10 +36,29 @@ def main() -> None:
         __bullet = player.Shoot()
         if __bullet:
             bullets.append(__bullet)
+
         pr.begin_drawing()
+
         pr.clear_background(pr.BLACK)
+
         player.Draw()
+
         for _bullet in bullets:
             _bullet.Frame()
             _bullet.Draw()
+            for wall in walls:
+                if _bullet and pr.check_collision_recs(_bullet.Rect, wall):
+                    bullets.remove(_bullet)
+                    _bullet = None
+        for wall in walls:
+            if pr.check_collision_recs(player.Rect, wall):
+                index = walls.index(wall)
+                if index == 0:
+                    player.Rect.x = wall.x + 13
+                if index == 1:
+                    player.Rect.y = wall.y + 13
+                if index == 2:
+                    player.Rect.y = wall.y - 28
+                if index == 3:
+                    player.Rect.x = wall.x - 28
         pr.end_drawing()

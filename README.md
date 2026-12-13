@@ -16,10 +16,12 @@ uv run tests
 ```
 ---
 ### Plans
-- [x] Main game
-    - [x] Player Movement
+- [ ] Main game
+    - [x] ~~Player Movement~~
     - [ ] Collisions
-    - [x] Shooting
+        - [x] ~~With walls~~
+        - [ ] With objects
+    - [x] ~~Shooting~~
     - [ ] Map loading form files
     - [ ] Main menu
        - Settings and other thingis
@@ -34,3 +36,4 @@ uv run tests
         > [!NOTE]
         > Think of different types of enemys
     - [ ] Train it
+
