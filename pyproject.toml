@@ -7,7 +7,9 @@ authors = [
     { name = "artemagant", email = "al4166964@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "raylib>=6.2.0.0",
+]
 
 [project.scripts]
 main = "shooter:main"
@@ -15,3 +17,8 @@ main = "shooter:main"
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.ruff]
+src = ["src"]
+line-length = 120
+target-version = "py314"

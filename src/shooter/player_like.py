@@ -1,0 +1,32 @@
+import pyray as pr
+
+from .bullet import Bullet
+from .entity import Entity
+
+
+class PlayerLike(Entity):
+    def __init__(
+        self, rect, speed, color, shooting_couldown, max_hp, damage, bullet_size, bullet_color, bullet_speed, fps
+    ) -> None:
+        super().__init__(rect, speed, color)
+        self.ShootingDirection = pr.vector2_zero()
+        self.ShootingCouldown = shooting_couldown
+        self.Couldown = 0
+        self.MaxHP = max_hp
+        self.Damage = damage
+        self.BulletSize = bullet_size
+        self.BulletColor = bullet_color
+        self.BulletSpeed = bullet_speed
+        self.FPS = fps
+
+    def Shoot(self, direction) -> Bullet | None:
+        if self.Couldown <= 0:
+            self.Couldown = self.ShootingCouldown
+            return Bullet(
+                pr.Rectangle(self.Rect.x, self.Rect.y, self.BulletSize.x, self.BulletSize.y),
+                self.BulletSpeed,
+                self.BulletColor,
+                direction,
+            )
+        else:
+            self.Couldown -= 1 / self.FPS

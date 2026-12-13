@@ -16,10 +16,10 @@ uv run tests
 ```
 ---
 ### Plans
-- [ ] Main game
-    - [ ] Player Movement
+- [x] Main game
+    - [x] Player Movement
     - [ ] Collisions
-    - [ ] Shooting
+    - [x] Shooting
     - [ ] Map loading form files
     - [ ] Main menu
        - Settings and other thingis
