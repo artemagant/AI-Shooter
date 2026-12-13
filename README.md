@@ -22,7 +22,7 @@ uv run tests
         - [x] ~~With walls~~
         - [ ] With objects
     - [x] ~~Shooting~~
-    - [ ] Map loading form files
+    - [x] Map loading form files
     - [ ] Main menu
        - Settings and other thingis
 - [ ] Neural network

@@ -1,5 +1,6 @@
 import pyray as pr
 
+from .map_load import Map
 from .player import Player
 
 fps = 60
@@ -26,6 +27,8 @@ walls = [
     pr.Rectangle(window_size.x, 0 - 10, 10, window_size.y + 20),
 ]
 
+map = Map("./Maps/map.json", window_size)
+
 
 def main() -> None:
     pr.init_window(800, 450, "AI Shooter")
@@ -50,6 +53,10 @@ def main() -> None:
                 if _bullet and pr.check_collision_recs(_bullet.Rect, wall):
                     bullets.remove(_bullet)
                     _bullet = None
+            for part in map.Parts:
+                if _bullet and pr.check_collision_recs(_bullet.Rect, part):
+                    bullets.remove(_bullet)
+                    _bullet = None
         for wall in walls:
             if pr.check_collision_recs(player.Rect, wall):
                 index = walls.index(wall)
@@ -61,4 +68,6 @@ def main() -> None:
                     player.Rect.y = wall.y - 28
                 if index == 3:
                     player.Rect.x = wall.x - 28
+        for part in map.Parts:
+            pr.draw_rectangle_rec(part, pr.WHITE)
         pr.end_drawing()
