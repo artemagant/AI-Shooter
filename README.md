@@ -18,9 +18,9 @@ uv run tests
 ### Plans
 - [ ] Main game
     - [x] ~~Player Movement~~
-    - [ ] Collisions
+    - [x] ~~Collisions~~
         - [x] ~~With walls~~
-        - [ ] With objects
+        - [x] ~~With map~~
     - [x] ~~Shooting~~
     - [x] Map loading form files
     - [ ] Main menu

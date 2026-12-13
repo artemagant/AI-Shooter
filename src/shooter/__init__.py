@@ -68,6 +68,30 @@ def main() -> None:
                     player.Rect.y = wall.y - 28
                 if index == 3:
                     player.Rect.x = wall.x - 28
+
         for part in map.Parts:
             pr.draw_rectangle_rec(part, pr.WHITE)
+        for part in map.Parts:
+            left_wall = pr.Rectangle(part.x, part.y, map.PartSize.x / 10, map.PartSize.y)
+            right_wall = pr.Rectangle(
+                part.x + map.PartSize.x - map.PartSize.x / 10, part.y, map.PartSize.x / 10, map.PartSize.y
+            )
+            top_wall = pr.Rectangle(part.x, part.y, map.PartSize.x, map.PartSize.y / 10)
+            bottom_wall = pr.Rectangle(
+                part.x, part.y + map.PartSize.y - map.PartSize.y / 10, map.PartSize.x, map.PartSize.y / 10
+            )
+
+            if pr.check_collision_recs(player.Rect, left_wall):
+                player.Rect.x -= player.Speed
+            if pr.check_collision_recs(player.Rect, right_wall):
+                player.Rect.x += player.Speed
+            if pr.check_collision_recs(player.Rect, top_wall):
+                player.Rect.y -= player.Speed
+            if pr.check_collision_recs(player.Rect, bottom_wall):
+                player.Rect.y += player.Speed
+
+            # pr.draw_rectangle_rec(left_wall, pr.PINK)
+            # pr.draw_rectangle_rec(right_wall, pr.PURPLE)
+            # pr.draw_rectangle_rec(top_wall, pr.BLUE)
+            # pr.draw_rectangle_rec(bottom_wall, pr.LIME)
         pr.end_drawing()
