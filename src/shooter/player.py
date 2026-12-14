@@ -31,7 +31,12 @@ class Player(PlayerLike):
 
         if direction.x != 0 or direction.y != 0:
             return super().Shoot(direction)
+        self.Cooldown -= 1 / self.FPS
 
     def Frame(self) -> None:
         self.UpdateDirection()
         return super().Frame()
+
+    def Draw(self) -> None:
+        super().Draw()
+        pr.draw_rectangle_lines_ex(self.Rect, 2, pr.GOLD)

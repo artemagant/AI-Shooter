@@ -66,7 +66,6 @@ class Map:
 
             if x > 0 and self.MapData[y][x - 1] != 1:
                 hitboxes[0].append(left_wall)
-                print(1)
             if x + 1 < self.MapSize.x and self.MapData[y][x + 1] != 1:
                 hitboxes[2].append(right_wall)
             if y > 0 and self.MapData[y - 1][x] != 1:
@@ -75,3 +74,9 @@ class Map:
                 hitboxes[3].append(bottom_wall)
 
         return hitboxes
+
+    def Draw(self):
+        for part in self.Parts:
+            if not part:
+                continue
+            pr.draw_rectangle_rec(part, pr.WHITE)

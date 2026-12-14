@@ -6,15 +6,28 @@ from .entity import Entity
 
 class PlayerLike(Entity):
     def __init__(
-        self, rect, speed, color, fps, shooting_couldown, max_hp, damage, bullet_size, bullet_color, bullet_speed
+        self,
+        rect=None,
+        speed=10.0,
+        color=pr.WHITE,
+        fps=60.0,
+        shooting_cooldown=10.0,
+        max_hp=100.0,
+        damage=10.0,
+        bullet_size=None,
+        bullet_color=pr.WHITE,
+        bullet_speed=10.0,
     ) -> None:
         super().__init__(rect, speed, color, fps)
         self.ShootingDirection = pr.vector2_zero()
-        self.ShootingCouldown = shooting_couldown
-        self.Couldown = 0
+        self.ShootingCooldown = shooting_cooldown
+        self.Cooldown = 0
         self.MaxHP = max_hp
         self.Damage = damage
-        self.BulletSize = bullet_size
+        if bullet_size:
+            self.BulletSize = bullet_size
+        else:
+            self.BulletSize = pr.Vector2(5, 5)
         self.BulletColor = bullet_color
         self.BulletSpeed = bullet_speed
 
@@ -25,8 +38,8 @@ class PlayerLike(Entity):
         return self.Rect.width / 3
 
     def Shoot(self, direction) -> Bullet | None:
-        if self.Couldown <= 0:
-            self.Couldown = self.ShootingCouldown
+        if self.Cooldown <= 0:
+            self.Cooldown = self.ShootingCooldown
             return Bullet(
                 pr.Rectangle(
                     self.Rect.x + self.Rect.width / 2 - self.BulletSize.x / 2,
@@ -40,4 +53,15 @@ class PlayerLike(Entity):
                 direction,
             )
         else:
-            self.Couldown -= 1 / self.FPS
+            self.Cooldown -= 1 / self.FPS
+
+    def Update(self, new: PlayerLike):
+        super().Update(new)
+        self.ShootingDirection = new.ShootingDirection
+        self.ShootingCooldown = new.ShootingCooldown
+        self.Cooldown = new.Cooldown
+        self.MaxHP = new.MaxHP
+        self.Damage = new.Damage
+        self.BulletSize = new.BulletSize
+        self.BulletColor = new.BulletColor
+        self.BulletSpeed = new.BulletSpeed

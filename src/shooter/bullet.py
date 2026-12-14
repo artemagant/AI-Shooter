@@ -11,8 +11,3 @@ class Bullet(Entity):
     def Frame(self) -> None:
         self.Direction = pr.vector2_normalize(self.Direction)
         return super().Frame()
-
-    def Collided(self, object_id):
-        if object_id in range(4):
-            return 0
-        return super().Collided(object_id)

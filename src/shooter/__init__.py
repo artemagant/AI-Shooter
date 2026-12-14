@@ -1,22 +1,23 @@
 import pyray as pr
 
-from .map_load import Map
+from .collisions import Collisions
+from .map import Map
 from .player import Player
 
 fps = 60
 window_size = pr.Vector2(800, 450)
 
-player_rect = pr.Rectangle(10, 10, 25, 25)
+player_rect = pr.Rectangle(100, 100, 25, 25)
 player: Player = Player(
     rect=player_rect,
     speed=5,
     color=pr.WHITE,
     fps=fps,
-    shooting_couldown=0.5,
+    shooting_cooldown=1,
     max_hp=100,
     damage=10,
-    bullet_size=pr.Vector2(10, 10),
-    bullet_color=pr.WHITE,
+    bullet_size=pr.Vector2(7, 7),
+    bullet_color=pr.LIGHTGRAY,
     bullet_speed=10,
 )
 
@@ -42,67 +43,14 @@ def main() -> None:
         if __bullet:
             bullets.append(__bullet)
 
+        bullets = Collisions.CheckCollisionsOfPartsWithBullets(Collisions(), bullets, walls, map)
+        player.Update(Collisions.CheckCollisionsOfPlayerAndWalls(Collisions(), walls, player))
+        player.Update(Collisions.CheckCollisionsOfPlayerAndParts(Collisions(), player, map))
+
         pr.begin_drawing()
 
         pr.clear_background(pr.BLACK)
-
         player.Draw()
+        map.Draw()
 
-        for _bullet in bullets:
-            _bullet.Frame()
-            _bullet.Draw()
-            for wall in walls:
-                if _bullet and pr.check_collision_recs(_bullet.Rect, wall):
-                    bullets.remove(_bullet)
-                    _bullet = None
-            for part in map.Parts:
-                if part and _bullet and pr.check_collision_recs(_bullet.Rect, part):
-                    bullets.remove(_bullet)
-                    _bullet = None
-        for wall in walls:
-            if pr.check_collision_recs(player.Rect, wall):
-                index = walls.index(wall)
-                if index == 0:
-                    player.Rect.x = wall.x + 13
-                if index == 1:
-                    player.Rect.y = wall.y + 13
-                if index == 2:
-                    player.Rect.y = wall.y - 28
-                if index == 3:
-                    player.Rect.x = wall.x - 28
-
-        for part in map.Parts:
-            if not part:
-                continue
-            pr.draw_rectangle_rec(part, pr.WHITE)
-        for i in range(max(len(map.Hitboxes[0]), len(map.Hitboxes[1]), len(map.Hitboxes[2]), len(map.Hitboxes[3]))):
-            player_center = player.GetCenter()
-            player_radius = player.GetRadius()
-            if len(map.Hitboxes[0]) > i and pr.check_collision_circle_rec(
-                player_center, player_radius, map.Hitboxes[0][i]
-            ):
-                player.Rect.x -= player.Speed
-            if len(map.Hitboxes[2]) > i and pr.check_collision_circle_rec(
-                player_center, player_radius, map.Hitboxes[2][i]
-            ):
-                player.Rect.x += player.Speed
-            if len(map.Hitboxes[1]) > i and pr.check_collision_circle_rec(
-                player_center, player_radius, map.Hitboxes[1][i]
-            ):
-                player.Rect.y -= player.Speed
-            if len(map.Hitboxes[3]) > i and pr.check_collision_circle_rec(
-                player_center, player_radius, map.Hitboxes[3][i]
-            ):
-                player.Rect.y += player.Speed
-
-            if not debuging:
-                continue
-            if len(map.Hitboxes[0]) > i:
-                pr.draw_rectangle_rec(map.Hitboxes[0][i], pr.PINK)
-            if len(map.Hitboxes[2]) > i:
-                pr.draw_rectangle_rec(map.Hitboxes[2][i], pr.PURPLE)
-            if len(map.Hitboxes[1]) > i:
-                pr.draw_rectangle_rec(map.Hitboxes[1][i], pr.BLUE)
-            if len(map.Hitboxes[3]) > i:
-                pr.draw_rectangle_rec(map.Hitboxes[3][i], pr.LIME)
         pr.end_drawing()

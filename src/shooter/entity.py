@@ -2,8 +2,11 @@ import pyray as pr
 
 
 class Entity:
-    def __init__(self, rect, speed, color, fps) -> None:
-        self.Rect = rect
+    def __init__(self, rect=None, speed=10.0, color=pr.WHITE, fps=60.0) -> None:
+        if not rect:
+            self.Rect = pr.Rectangle(0, 0, 10, 10)
+        else:
+            self.Rect = rect
         self.Speed = speed
         self.Color = color
         self.FPS = fps
@@ -19,5 +22,9 @@ class Entity:
         self.Rect.x += self.Speed * self.Direction.x
         self.Rect.y += self.Speed * self.Direction.y
 
-    def Collided(self, object_id):
-        pass
+    def Update(self, new: Entity):
+        self.Rect = new.Rect
+        self.Speed = new.Speed
+        self.Color = new.Color
+        self.FPS = new.FPS
+        self.Direction = new.Direction
