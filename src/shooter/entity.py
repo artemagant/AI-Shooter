@@ -19,8 +19,8 @@ class Entity:
         pr.draw_rectangle_rec(self.Rect, self.Color)
 
     def Frame(self) -> None:
-        self.Rect.x += self.Speed * self.Direction.x
-        self.Rect.y += self.Speed * self.Direction.y
+        self.Rect.x += self.Speed * self.Direction.x * 1 / self.FPS
+        self.Rect.y += self.Speed * self.Direction.y * 1 / self.FPS
 
     def Update(self, new: Entity):
         self.Rect = new.Rect
