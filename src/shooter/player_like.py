@@ -1,7 +1,7 @@
 import pyray as pr
 
-from .bullet import Bullet
-from .entity import Entity
+from shooter.bullet import Bullet
+from shooter.entity import Entity
 
 
 class PlayerLike(Entity):
@@ -10,6 +10,7 @@ class PlayerLike(Entity):
         rect=None,
         speed=10.0,
         color=pr.WHITE,
+        name="None",
         fps=60.0,
         shooting_cooldown=10.0,
         max_hp=100.0,
@@ -18,11 +19,12 @@ class PlayerLike(Entity):
         bullet_color=pr.WHITE,
         bullet_speed=10.0,
     ) -> None:
-        super().__init__(rect, speed, color, fps)
+        super().__init__(rect, speed, color, name, fps)
         self.ShootingDirection = pr.vector2_zero()
         self.ShootingCooldown = shooting_cooldown
         self.Cooldown = 0
         self.MaxHP = max_hp
+        self.HP = max_hp
         self.Damage = damage
         if bullet_size:
             self.BulletSize = bullet_size
@@ -30,6 +32,7 @@ class PlayerLike(Entity):
             self.BulletSize = pr.Vector2(5, 5)
         self.BulletColor = bullet_color
         self.BulletSpeed = bullet_speed
+        self.Dead = False
 
     def GetCenter(self):
         return pr.Vector2(self.Rect.x + self.Rect.width / 2, self.Rect.y + self.Rect.height / 2)
@@ -49,8 +52,10 @@ class PlayerLike(Entity):
                 ),
                 self.BulletSpeed,
                 self.BulletColor,
+                self.Name,
                 self.FPS,
                 direction,
+                self.Damage,
             )
         else:
             self.Cooldown -= 1 / self.FPS

@@ -2,13 +2,14 @@ import pyray as pr
 
 
 class Entity:
-    def __init__(self, rect=None, speed=10.0, color=pr.WHITE, fps=60.0) -> None:
+    def __init__(self, rect=None, speed=10.0, color=pr.WHITE, name="None", fps=60.0) -> None:
         if not rect:
             self.Rect = pr.Rectangle(0, 0, 10, 10)
         else:
             self.Rect = rect
         self.Speed = speed
         self.Color = color
+        self.Name = name
         self.FPS = fps
         self.Direction = pr.vector2_zero()
 

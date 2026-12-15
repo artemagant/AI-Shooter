@@ -18,7 +18,7 @@ class Player(PlayerLike):
 
         super().UpdateDirection(pr.vector2_normalize(direction))
 
-    def Shoot(self) -> Bullet | None:
+    def Shoot(self, direction) -> Bullet | None:
         direction = pr.Vector2(0, 0)
         if pr.is_key_down(pr.KeyboardKey.KEY_LEFT):
             direction.x -= 1
