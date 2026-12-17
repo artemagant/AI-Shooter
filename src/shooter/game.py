@@ -31,23 +31,13 @@ class Game:
         self.Bullets = Collisions.CheckCollisionsOfBulletsWithWallsAndParts(
             self=Collisions(), bullets=self.Bullets, walls=self.Walls, map=self.Map
         )
-        self.Player.Update(
-            Collisions.CheckCollisionsOfPlayerLikeAndWalls(Collisions(), self.Walls, self.Player, self.FPS)
-        )
-        self.Player.Update(
-            Collisions.CheckCollisionsOfPlayerLikeAndParts(Collisions(), self.Player, self.Map, self.FPS)
-        )
-        self.Enemy.Update(
-            Collisions.CheckCollisionsOfPlayerLikeAndWalls(Collisions(), self.Walls, self.Enemy, self.FPS)
-        )
-        self.Enemy.Update(Collisions.CheckCollisionsOfPlayerLikeAndParts(Collisions(), self.Enemy, self.Map, self.FPS))
+        self.Player.Update(Collisions.CheckCollisionsOfPlayerLikeAndWalls(Collisions(), self.Walls, self.Player))
+        self.Player.Update(Collisions.CheckCollisionsOfPlayerLikeAndParts(Collisions(), self.Player, self.Map))
+        self.Enemy.Update(Collisions.CheckCollisionsOfPlayerLikeAndWalls(Collisions(), self.Walls, self.Enemy))
+        self.Enemy.Update(Collisions.CheckCollisionsOfPlayerLikeAndParts(Collisions(), self.Enemy, self.Map))
 
-        self.Player.Update(
-            Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Player, self.Bullets, self.FPS)
-        )
-        self.Enemy.Update(
-            Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Enemy, self.Bullets, self.FPS)
-        )
+        self.Player.Update(Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Player, self.Bullets))
+        self.Enemy.Update(Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Enemy, self.Bullets))
 
         if self.Enemy.HP <= 0:
             self.Enemy.Dead = True

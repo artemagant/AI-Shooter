@@ -6,11 +6,10 @@ import pyray as pr
 class Map:
     def __init__(self, path: str, window_size) -> None:
         self.Path = path
-        self.WindowSize = window_size
         self.Data = self.LoadData()
-        self.MapData = self.Data["data"]
-        self.MapSize = pr.Vector2(self.Data["size_x"], self.Data["size_y"])
-        self.PartSize = self.GetPartSize()
+        self.MapData = self.GetMapData()
+        self.MapSize = self.GetMapSize()
+        self.PartSize = self.GetPartSize(window_size)
         self.Parts = self.GetParts()
         self.Hitboxes = self.GetHitboxes()
 
@@ -20,10 +19,16 @@ class Map:
             data = json.load(file)
         return data
 
-    def GetPartSize(self):
+    def GetMapData(self):
+        return self.Data["data"]
+
+    def GetMapSize(self):
+        return pr.Vector2(self.Data["size_x"], self.Data["size_y"])
+
+    def GetPartSize(self, window_size):
         size = pr.Vector2(0, 0)
-        size.x = self.WindowSize.x / self.MapSize.x
-        size.y = self.WindowSize.y / self.MapSize.y
+        size.x = window_size.x / self.MapSize.x
+        size.y = window_size.y / self.MapSize.y
         return size
 
     def GetParts(self):

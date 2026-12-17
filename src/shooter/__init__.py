@@ -73,6 +73,10 @@ def main() -> None:
         is_shooting = False
         if shooting_direction.x != 0 or shooting_direction.y != 0:
             is_shooting = True
+        if pr.vector2_length(direction) > 1:
+            direction = pr.vector2_normalize(direction)
+        if pr.vector2_length(shooting_direction) > 0:
+            shooting_direction = pr.vector2_normalize(shooting_direction)
         game.Frame(GameAction(direction, shooting_direction, is_shooting))
         pr.begin_drawing()
         pr.clear_background(pr.BLACK)
