@@ -2,9 +2,8 @@ import pyray as pr
 
 from shooter import player
 from shooter.collisions import Collisions
-
-from .map import Map
-from .player_like import PlayerLike
+from shooter.map import Map
+from shooter.player_like import PlayerLike
 
 
 class Game:
@@ -50,3 +49,16 @@ class Game:
         self.Map.Draw()
         for bullet in self.Bullets:
             bullet.Draw()
+
+    def Update(self, map: Map, walls, player: PlayerLike, enemy: PlayerLike, fps):
+        self.Map = map
+        self.Walls = walls
+        self.Player = player
+        self.Enemy = enemy
+        self.FPS = fps
+        self.Bullets = []
+
+    def State(self) -> str:
+        if pr.is_key_down(pr.KeyboardKey.KEY_ESCAPE):
+            return "menu"
+        return "player"

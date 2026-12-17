@@ -8,6 +8,7 @@ class Map:
         self.Path = path
         self.Data = self.LoadData()
         self.MapData = self.GetMapData()
+        self.MapName = self.GetMapName()
         self.MapSize = self.GetMapSize()
         self.PartSize = self.GetPartSize(window_size)
         self.Parts = self.GetParts()
@@ -22,8 +23,13 @@ class Map:
     def GetMapData(self):
         return self.Data["data"]
 
+    def GetMapName(self):
+        return self.Data["name"]
+
     def GetMapSize(self):
-        return pr.Vector2(self.Data["size_x"], self.Data["size_y"])
+        y = len(self.MapData)
+        x = len(self.MapData[0])
+        return pr.Vector2(x, y)
 
     def GetPartSize(self, window_size):
         size = pr.Vector2(0, 0)

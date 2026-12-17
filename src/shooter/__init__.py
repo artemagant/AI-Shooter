@@ -2,6 +2,8 @@ import pyray as pr
 
 from shooter.game import Game
 from shooter.map import Map
+from shooter.menu import Menu
+from shooter.player import Player
 from shooter.player_like import PlayerLike
 
 
@@ -46,39 +48,33 @@ debuging = False
 game = Game(
     map=map, walls=walls, player=player, enemy=PlayerLike(rect=pr.Rectangle(100, 100, 10, 10), name="Enemy"), fps=fps
 )
+menu = Menu()
+
+state = "menu"
 
 
 def main() -> None:
     pr.init_window(800, 450, "AI Shooter")
     pr.set_target_fps(fps)
+    pr.set_exit_key(0)
+    global state
     while not pr.window_should_close():
-        direction = pr.Vector2(0, 0)
-        if pr.is_key_down(pr.KeyboardKey.KEY_A):
-            direction.x -= 1
-        if pr.is_key_down(pr.KeyboardKey.KEY_D):
-            direction.x += 1
-        if pr.is_key_down(pr.KeyboardKey.KEY_W):
-            direction.y -= 1
-        if pr.is_key_down(pr.KeyboardKey.KEY_S):
-            direction.y += 1
-        shooting_direction = pr.Vector2(0, 0)
-        if pr.is_key_down(pr.KeyboardKey.KEY_LEFT):
-            shooting_direction.x -= 1
-        if pr.is_key_down(pr.KeyboardKey.KEY_RIGHT):
-            shooting_direction.x += 1
-        if pr.is_key_down(pr.KeyboardKey.KEY_UP):
-            shooting_direction.y -= 1
-        if pr.is_key_down(pr.KeyboardKey.KEY_DOWN):
-            shooting_direction.y += 1
-        is_shooting = False
-        if shooting_direction.x != 0 or shooting_direction.y != 0:
-            is_shooting = True
-        if pr.vector2_length(direction) > 1:
-            direction = pr.vector2_normalize(direction)
-        if pr.vector2_length(shooting_direction) > 0:
-            shooting_direction = pr.vector2_normalize(shooting_direction)
-        game.Frame(GameAction(direction, shooting_direction, is_shooting))
+        # Update
+        if state == "player":
+            direction = Player.GetDirection(Player())
+            shooting_direction = Player.GetShootingDirection(Player())
+            is_shooting = Player.GetIsShooting(Player(), shooting_direction)
+            game.Frame(GameAction(direction, shooting_direction, is_shooting))
+
+        # Draw
         pr.begin_drawing()
+
         pr.clear_background(pr.BLACK)
-        game.Draw()
+        if state in ["player"]:
+            game.Draw()
+            state = game.State()
+        if state == "menu":
+            menu.Draw()
+            state = menu.State()
+
         pr.end_drawing()

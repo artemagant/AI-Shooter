@@ -1,4 +1,4 @@
-# AI's shooter
+# AI Battle
 
 ###  Main
 ---

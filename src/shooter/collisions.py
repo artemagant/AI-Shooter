@@ -1,6 +1,5 @@
 import pyray as pr
 
-from shooter.map import Map
 from shooter.player_like import PlayerLike
 
 
