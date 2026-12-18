@@ -1,6 +1,7 @@
 import pyray as pr
 
 from shooter.collisions import Collisions
+from shooter.config import Config
 from shooter.map import Map
 from shooter.player_like import PlayerLike
 
@@ -50,7 +51,8 @@ class Game:
         self.Map.Draw()
         for bullet in self.Bullets:
             bullet.Draw()
-        pr.draw_text(f"{round(1 / pr.get_frame_time(), 5)}", 10, 10, 10, pr.RED)
+        if Config.LoadData(Config())["debugging"]:
+            pr.draw_text(f"{round(1 / pr.get_frame_time(), 5)}", 10, 10, 10, pr.RED)
 
     def Update(self, map: Map, walls, player: PlayerLike, enemy: PlayerLike):
         self.Map = map

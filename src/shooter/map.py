@@ -2,7 +2,7 @@ import json
 
 import pyray as pr
 
-from shooter.player_like import PlayerLike
+from shooter.config import Config
 
 
 class Part:
@@ -111,6 +111,8 @@ class Map:
             if not part:
                 continue
             pr.draw_rectangle_rec(part.Rect, part.Color)
-        for hitboxes in self.Hitboxes:
-            for hitbox in hitboxes:
-                pr.draw_rectangle_rec(hitbox, pr.PINK)
+
+        if Config.LoadData(Config())["debugging"]:
+            for hitboxes in self.Hitboxes:
+                for hitbox in hitboxes:
+                    pr.draw_rectangle_rec(hitbox, pr.PINK)

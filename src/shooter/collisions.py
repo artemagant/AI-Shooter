@@ -1,5 +1,6 @@
 import pyray as pr
 
+from shooter.config import Config
 from shooter.player_like import PlayerLike
 
 

@@ -2,7 +2,9 @@ import pyray as pr
 
 from shooter.game import Game
 from shooter.map import Map
-from shooter.menu import Menu
+from shooter.menu_main import MenuMain
+from shooter.menu_neuralnetwork import MenuNeuralNetwork
+from shooter.menu_settings import MenuSettings
 from shooter.player import Player
 from shooter.player_like import PlayerLike
 
@@ -46,7 +48,10 @@ walls = [
 debuging = False
 
 game = Game(map=map, walls=walls, player=player.Copy(), enemy=enemy.Copy())
-menu = Menu(window_size)
+
+menu_main = MenuMain(window_size)
+menu_settings = MenuSettings(window_size)
+menu_neuralnetwork = MenuNeuralNetwork(window_size)
 
 state = "menu"
 
@@ -58,29 +63,45 @@ def main() -> None:
     global state
     while not pr.window_should_close():
         # Update
-        if state == "player":
-            direction = Player.GetDirection(Player())
-            shooting_direction = Player.GetShootingDirection(Player())
-            is_shooting = Player.GetIsShooting(Player(), shooting_direction)
-            game.Frame(GameAction(direction, shooting_direction, is_shooting))
-        if state == "menu":
-            menu.Frame()
+        match state:
+            case "player":
+                direction = Player.GetDirection(Player())
+                shooting_direction = Player.GetShootingDirection(Player())
+                is_shooting = Player.GetIsShooting(Player(), shooting_direction)
+                game.Frame(GameAction(direction, shooting_direction, is_shooting))
+            case "menu":
+                menu_main.Frame()
+            case "settings":
+                menu_settings.Frame()
+            case "neural-network":
+                menu_neuralnetwork.Frame()
+
         # Draw
         pr.begin_drawing()
 
         pr.clear_background(pr.BLACK)
-        if state in ["player"]:
-            game.Draw()
-            state = game.State()
-        if state == "menu":
-            menu.Draw()
-            state = menu.State()
-            if state == "player":
-                game.Update(map, walls, player.Copy(), enemy.Copy())
 
-        if state == "quit":
-            pr.end_drawing()
-            break
+        match state:
+            case "player":
+                game.Draw()
+                state = game.State()
+            case "menu":
+                menu_main.Draw()
+                state = menu_main.State()
+                if state == "player":
+                    game.Update(map, walls, player.Copy(), enemy.Copy())
+            case "settings":
+                menu_settings.Draw()
+                state = menu_settings.State()
+            case "neural-network":
+                menu_neuralnetwork.Draw()
+                state = menu_neuralnetwork.State()
+            case "quit":
+                pr.end_drawing()
+                break
+            case _:
+                pr.end_drawing()
+                break
 
         pr.end_drawing()
     pr.close_window()
