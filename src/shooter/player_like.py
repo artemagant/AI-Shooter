@@ -60,8 +60,23 @@ class PlayerLike(Entity):
         else:
             self.Cooldown -= 1 / self.FPS
 
+    def Copy(self):
+        return PlayerLike(
+            self.Rect,
+            self.Speed,
+            self.Color,
+            self.Name,
+            self.FPS,
+            self.ShootingCooldown,
+            self.MaxHP,
+            self.Damage,
+            self.BulletSize,
+            self.BulletColor,
+            self.BulletSpeed,
+        )
+
     def Update(self, new: PlayerLike):
-        super().Update(new)
+        super().Update(new.Copy())
         self.ShootingDirection = new.ShootingDirection
         self.ShootingCooldown = new.ShootingCooldown
         self.Cooldown = new.Cooldown

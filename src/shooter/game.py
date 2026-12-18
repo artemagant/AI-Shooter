@@ -1,6 +1,5 @@
 import pyray as pr
 
-from shooter import player
 from shooter.collisions import Collisions
 from shooter.map import Map
 from shooter.player_like import PlayerLike
@@ -19,7 +18,7 @@ class Game:
         self.Player.Direction = pr.Vector2(action.DirectionX, action.DirectionY)
         if action.IsShooting:
             shooting_direction = pr.Vector2(action.ShootingDirectionX, action.ShootingDirectionY)
-            player.ShootingDirection = shooting_direction
+            self.Player.ShootingDirection = shooting_direction
             bullet = self.Player.Shoot(shooting_direction)
             if bullet:
                 self.Bullets.append(bullet)

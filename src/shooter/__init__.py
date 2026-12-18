@@ -21,7 +21,7 @@ window_size = pr.Vector2(800, 450)
 
 player_rect = pr.Rectangle(100, 100, 25, 25)
 player: PlayerLike = PlayerLike(
-    rect=player_rect,
+    rect=pr.Rectangle(player_rect.x, player_rect.y, player_rect.width, player_rect.height),
     speed=300,
     color=pr.WHITE,
     name="Player",
@@ -34,6 +34,8 @@ player: PlayerLike = PlayerLike(
     bullet_speed=500,
 )
 
+enemy = PlayerLike(rect=pr.Rectangle(100, 100, 10, 10), name="Enemy")
+
 walls = [
     pr.Rectangle(0 - 10, 0 - 10, 10, window_size.y + 20),
     pr.Rectangle(0 - 10, 0 - 10, window_size.x + 20, 10),
@@ -45,10 +47,8 @@ map = Map("./Maps/map.json", window_size)
 
 debuging = False
 
-game = Game(
-    map=map, walls=walls, player=player, enemy=PlayerLike(rect=pr.Rectangle(100, 100, 10, 10), name="Enemy"), fps=fps
-)
-menu = Menu()
+game = Game(map=map, walls=walls, player=player.Copy(), enemy=enemy.Copy(), fps=fps)
+menu = Menu(window_size)
 
 state = "menu"
 
@@ -65,7 +65,8 @@ def main() -> None:
             shooting_direction = Player.GetShootingDirection(Player())
             is_shooting = Player.GetIsShooting(Player(), shooting_direction)
             game.Frame(GameAction(direction, shooting_direction, is_shooting))
-
+        if state == "menu":
+            menu.Frame()
         # Draw
         pr.begin_drawing()
 
@@ -76,5 +77,8 @@ def main() -> None:
         if state == "menu":
             menu.Draw()
             state = menu.State()
+            if state == "player":
+                print(player.Rect.x)
+                game.Update(map, walls, player.Copy(), enemy.Copy(), fps)
 
         pr.end_drawing()

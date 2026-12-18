@@ -24,7 +24,7 @@ class Entity:
         self.Rect.y += self.Speed * self.Direction.y * 1 / self.FPS
 
     def Update(self, new: Entity):
-        self.Rect = new.Rect
+        self.Rect = pr.Rectangle(new.Rect.x, new.Rect.y, new.Rect.width, new.Rect.height)
         self.Speed = new.Speed
         self.Color = new.Color
         self.FPS = new.FPS

@@ -1,4 +1,4 @@
-# AI Battle
+# AI Shooter
 
 ###  Main
 ---
@@ -9,10 +9,6 @@
 #### How to run
 ```bash
 uv run main
-```
-##### Tests
-```bash
-uv run tests
 ```
 ---
 ### Plans
