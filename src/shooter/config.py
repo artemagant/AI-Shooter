@@ -1,0 +1,18 @@
+import json
+
+
+class Config:
+    def LoadData(self, path="./src/config.json"):
+        data = None
+        try:
+            with open(path, encoding="utf-8") as file:
+                data = json.load(file)
+        except OSError:
+            pass
+        if not data:
+            data = {"debugging": False}
+        return data
+
+    def SaveData(self, path="./src/config.json", debugging: bool = False):
+        with open(path, encoding="utf-8", mode="w") as file:
+            json.dump({"debugging": debugging}, file)
