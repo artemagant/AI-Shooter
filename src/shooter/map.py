@@ -2,10 +2,21 @@ import json
 
 import pyray as pr
 
+from shooter.player_like import PlayerLike
+
+
+class Part:
+    def __init__(self, rect, color) -> None:
+        self.Rect = rect
+        self.Color = color
+
 
 class Map:
-    def __init__(self, path: str, window_size) -> None:
+    def __init__(self, path: str, window_size, player_size: pr.Vector2) -> None:
+        self.SpawnPoint = pr.vector2_zero()
+        self.Colors = [None, pr.WHITE, pr.BEIGE, pr.BLUE, pr.PINK]
         self.Path = path
+        self.PlayerSize = player_size
         self.Data = self.LoadData()
         self.MapData = self.GetMapData()
         self.MapName = self.GetMapName()
@@ -41,10 +52,19 @@ class Map:
         parts = []
         for x in range(int(self.MapSize.x)):
             for y in range(int(self.MapSize.y)):
-                if self.MapData[y][x] == 1:
+                if self.MapData[y][x] != 0 and self.MapData[y][x] != 9:
                     parts.append(
-                        pr.Rectangle(self.PartSize.x * x, self.PartSize.y * y, self.PartSize.x, self.PartSize.y)
+                        Part(
+                            pr.Rectangle(self.PartSize.x * x, self.PartSize.y * y, self.PartSize.x, self.PartSize.y),
+                            self.Colors[self.MapData[y][x]],
+                        )
                     )
+                elif self.MapData[y][x] == 9:
+                    self.SpawnPoint = pr.Vector2(
+                        self.PartSize.x * x + self.PartSize.x / 2 - self.PlayerSize.x / 2,
+                        self.PartSize.y * y + self.PartSize.y / 2 - self.PlayerSize.y / 2,
+                    )
+                    parts.append(None)
                 else:
                     parts.append(None)
         return parts
@@ -66,22 +86,22 @@ class Map:
                 x += 1
             y = int(index)
 
-            left_wall = pr.Rectangle(part.x, part.y, self.PartSize.x / 10, self.PartSize.y)
+            left_wall = pr.Rectangle(part.Rect.x, part.Rect.y, self.PartSize.x / 10, self.PartSize.y)
             right_wall = pr.Rectangle(
-                part.x + self.PartSize.x - self.PartSize.x / 10, part.y, self.PartSize.x / 10, self.PartSize.y
+                part.Rect.x + self.PartSize.x - self.PartSize.x / 10, part.Rect.y, self.PartSize.x / 10, self.PartSize.y
             )
-            top_wall = pr.Rectangle(part.x, part.y, self.PartSize.x, self.PartSize.y / 10)
+            top_wall = pr.Rectangle(part.Rect.x, part.Rect.y, self.PartSize.x, self.PartSize.y / 10)
             bottom_wall = pr.Rectangle(
-                part.x, part.y + self.PartSize.y - self.PartSize.y / 10, self.PartSize.x, self.PartSize.y / 10
+                part.Rect.x, part.Rect.y + self.PartSize.y - self.PartSize.y / 10, self.PartSize.x, self.PartSize.y / 10
             )
 
-            if x > 0 and self.MapData[y][x - 1] != 1:
+            if x > 0 and self.MapData[y][x - 1] in (0, 9):
                 hitboxes[0].append(left_wall)
-            if x + 1 < self.MapSize.x and self.MapData[y][x + 1] != 1:
+            if x + 1 < self.MapSize.x and self.MapData[y][x + 1] in (0, 9):
                 hitboxes[2].append(right_wall)
-            if y > 0 and self.MapData[y - 1][x] != 1:
+            if y > 0 and self.MapData[y - 1][x] in (0, 9):
                 hitboxes[1].append(top_wall)
-            if y + 1 < self.MapSize.y and self.MapData[y + 1][x] != 1:
+            if y + 1 < self.MapSize.y and self.MapData[y + 1][x] in (0, 9):
                 hitboxes[3].append(bottom_wall)
 
         return hitboxes
@@ -90,4 +110,7 @@ class Map:
         for part in self.Parts:
             if not part:
                 continue
-            pr.draw_rectangle_rec(part, pr.WHITE)
+            pr.draw_rectangle_rec(part.Rect, part.Color)
+        for hitboxes in self.Hitboxes:
+            for hitbox in hitboxes:
+                pr.draw_rectangle_rec(hitbox, pr.PINK)

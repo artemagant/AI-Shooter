@@ -4,8 +4,8 @@ from .entity import Entity
 
 
 class Bullet(Entity):
-    def __init__(self, rect, speed, color, name, fps, direction, damage) -> None:
-        super().__init__(rect, speed, color, name, fps)
+    def __init__(self, rect, speed, color, name, direction, damage) -> None:
+        super().__init__(rect, speed, color, name)
         self.Direction = direction
         self.Damage = damage
 

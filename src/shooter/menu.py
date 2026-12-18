@@ -5,7 +5,7 @@ class Menu:
     def __init__(self, window_size: pr.Vector2) -> None:
         self.WindowSize = window_size
         self.Select = 0
-        self.Options = ["Start", "Settings", "Quit"]
+        self.Options = ["Start", "Settings", "Neural Network", "Quit"]
         self.OptionsTextSize = 50
         self.OptionsTextMargin = 10
         self.OptionsTextColor = pr.WHITE
@@ -30,12 +30,18 @@ class Menu:
             self.TitleTextSize,
             pr.WHITE,
         )
+        pr.draw_line_ex(
+            pr.Vector2(50, self.TitleTextSize + self.TitleTextSize / 1.5),
+            pr.Vector2(self.WindowSize.x - 50, self.TitleTextSize + self.TitleTextSize / 1.5),
+            3,
+            pr.WHITE,
+        )
         for i in range(len(self.Options)):
             text_size = self.GetTextSize(self.Options[i], self.OptionsTextSize)
             pr.draw_text(
                 self.Options[i],
                 int(self.WindowSize.x / 2 - text_size / 2),
-                int(self.WindowSize.y / 2 + self.OptionsTextSize * i + self.OptionsTextMargin * i),
+                int(self.WindowSize.y / 2.5 + self.OptionsTextSize * i + self.OptionsTextMargin * i),
                 self.OptionsTextSize,
                 self.OptionsTextColor,
             )
@@ -43,19 +49,19 @@ class Menu:
                 pr.draw_line_ex(
                     pr.Vector2(
                         self.WindowSize.x / 2 - text_size / 2,
-                        self.WindowSize.y / 2
+                        self.WindowSize.y / 2.5
                         + self.OptionsTextSize * i
                         + self.OptionsTextMargin * i
                         + self.OptionsTextSize,
                     ),
                     pr.Vector2(
                         self.WindowSize.x / 2 + text_size / 2 - 10,
-                        self.WindowSize.y / 2
+                        self.WindowSize.y / 2.5
                         + self.OptionsTextSize * i
                         + self.OptionsTextMargin * i
                         + self.OptionsTextSize,
                     ),
-                    5,
+                    2,
                     pr.WHITE,
                 )
 
@@ -70,6 +76,8 @@ class Menu:
                 case 1:
                     return "settings"
                 case 2:
+                    return "neural-network"
+                case 3:
                     return "quit"
                 case _:
                     pass

@@ -12,7 +12,7 @@ class Collisions:
                     removed_bullets.append(_bullet)
                     _bullet = None
             for part in map.Parts:
-                if part and _bullet and pr.check_collision_recs(_bullet.Rect, part):
+                if part and _bullet and pr.check_collision_recs(_bullet.Rect, part.Rect):
                     removed_bullets.append(_bullet)
                     _bullet = None
         for bullet in removed_bullets:
@@ -55,8 +55,13 @@ class Collisions:
                 player_like.Rect.y = map.Hitboxes[3][i].y + map.Hitboxes[3][i].height
         return player_like
 
-    def CheckCollisionsOfPlayerLikeAndBullets(self, player_like: PlayerLike, bullets) -> PlayerLike:
+    def CheckCollisionsOfPlayerLikeAndBullets(self, player_like: PlayerLike, bullets):
+        removed_bullets = []
         for bullet in bullets:
             if pr.check_collision_recs(player_like.Rect, bullet.Rect) and player_like.Name != bullet.Name:
                 player_like.HP -= bullet.Damage
-        return player_like
+                removed_bullets.append(bullet)
+        for bullet in removed_bullets:
+            bullets.remove(bullet)
+
+        return player_like, bullets

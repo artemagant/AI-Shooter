@@ -11,7 +11,6 @@ class PlayerLike(Entity):
         speed=10.0,
         color=pr.WHITE,
         name="None",
-        fps=60.0,
         shooting_cooldown=10.0,
         max_hp=100.0,
         damage=10.0,
@@ -19,7 +18,7 @@ class PlayerLike(Entity):
         bullet_color=pr.WHITE,
         bullet_speed=10.0,
     ) -> None:
-        super().__init__(rect, speed, color, name, fps)
+        super().__init__(rect, speed, color, name)
         self.ShootingDirection = pr.vector2_zero()
         self.ShootingCooldown = shooting_cooldown
         self.Cooldown = 0
@@ -33,6 +32,10 @@ class PlayerLike(Entity):
         self.BulletColor = bullet_color
         self.BulletSpeed = bullet_speed
         self.Dead = False
+
+    def Frame(self) -> None:
+        self.Cooldown -= pr.get_frame_time()
+        return super().Frame()
 
     def GetCenter(self):
         return pr.Vector2(self.Rect.x + self.Rect.width / 2, self.Rect.y + self.Rect.height / 2)
@@ -53,20 +56,16 @@ class PlayerLike(Entity):
                 self.BulletSpeed,
                 self.BulletColor,
                 self.Name,
-                self.FPS,
                 direction,
                 self.Damage,
             )
-        else:
-            self.Cooldown -= 1 / self.FPS
 
     def Copy(self):
         return PlayerLike(
-            self.Rect,
+            pr.Rectangle(self.Rect.x, self.Rect.y, self.Rect.width, self.Rect.height),
             self.Speed,
             self.Color,
             self.Name,
-            self.FPS,
             self.ShootingCooldown,
             self.MaxHP,
             self.Damage,

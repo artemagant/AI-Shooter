@@ -6,12 +6,11 @@ from shooter.player_like import PlayerLike
 
 
 class Game:
-    def __init__(self, map: Map, walls, player: PlayerLike, enemy: PlayerLike, fps) -> None:
+    def __init__(self, map: Map, walls, player: PlayerLike, enemy: PlayerLike) -> None:
         self.Map = map
         self.Walls = walls
         self.Player = player
         self.Enemy = enemy
-        self.FPS = fps
         self.Bullets = []
 
     def Frame(self, action):
@@ -34,8 +33,11 @@ class Game:
         self.Enemy.Update(Collisions.CheckCollisionsOfPlayerLikeAndWalls(Collisions(), self.Walls, self.Enemy))
         self.Enemy.Update(Collisions.CheckCollisionsOfPlayerLikeAndParts(Collisions(), self.Enemy, self.Map))
 
-        self.Player.Update(Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Player, self.Bullets))
-        self.Enemy.Update(Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Enemy, self.Bullets))
+        self.Player.Update(Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Player, self.Bullets)[0])
+        self.Enemy.Update(Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Enemy, self.Bullets)[0])
+
+        self.Bullets = Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Player, self.Bullets)[1]
+        self.Bullets = Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Enemy, self.Bullets)[1]
 
         if self.Enemy.HP <= 0:
             self.Enemy.Dead = True
@@ -48,13 +50,13 @@ class Game:
         self.Map.Draw()
         for bullet in self.Bullets:
             bullet.Draw()
+        pr.draw_text(f"{round(1 / pr.get_frame_time(), 5)}", 10, 10, 10, pr.RED)
 
-    def Update(self, map: Map, walls, player: PlayerLike, enemy: PlayerLike, fps):
+    def Update(self, map: Map, walls, player: PlayerLike, enemy: PlayerLike):
         self.Map = map
         self.Walls = walls
         self.Player = player
         self.Enemy = enemy
-        self.FPS = fps
         self.Bullets = []
 
     def State(self) -> str:
