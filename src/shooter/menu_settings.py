@@ -1,5 +1,7 @@
 import pyray as pr
 
+from shooter.config import Config
+from shooter.map import Map
 from shooter.menu import Menu
 
 
@@ -9,16 +11,66 @@ class MenuSettings(Menu):
         self.Title = "Settings"
         self.TitleLineWallMargin = 20
 
+        self.OptionsTextSize = 40
+        self.OptionsTextMargin = 20
+
+        self.ConfigList = list(Config().LoadData().items())
+        self.Values = []
+        for config in self.ConfigList:
+            self.Options.append(config[0])
+            self.Values.append(config[1])
+
+        print(self.GetOptionsSize())
+
+    def UpdateValues(self):
+        self.ConfigList = list(Config().LoadData().items())
+        self.Values = []
+        for config in self.ConfigList:
+            self.Values.append(config[1])
+
     def Frame(self):
-        pass
+        super().Frame()
+        if pr.is_key_pressed(pr.KeyboardKey.KEY_ENTER):
+            match self.Select:
+                case 0:
+                    Config.SaveData(Config(), debugging=not self.Values[0], map_path=self.Values[1])
+                    self.UpdateValues()
 
     def State(self):
         if pr.is_key_down(pr.KeyboardKey.KEY_ESCAPE):
             return "menu"
         return "settings"
 
-    def GetTextSize(self, text: str, font_size: int) -> int:
-        return pr.measure_text(text, font_size) + 10
-
     def Draw(self):
         super().Draw()
+        for i in range(len(self.Options)):
+            text = f"{self.Options[i]}: {self.Values[i]}"
+            if i == 1:
+                text = f"{self.Options[i]}: {Map.GetMapName(Map(self.Values[1]))}"
+            pr.draw_text(
+                text,
+                10,
+                int(self.GetOptionsStarting() + self.OptionsTextSize * i + self.OptionsTextMargin * i),
+                self.OptionsTextSize,
+                pr.WHITE,
+            )
+        text = f"{self.Options[self.Select]}: {self.Values[self.Select]}"
+        if self.Select == 1:
+            text = f"{self.Options[i]}: {Map.GetMapName(Map(self.Values[1]))}"
+        pr.draw_line(
+            10,
+            int(
+                self.GetOptionsStarting()
+                + self.OptionsTextSize * self.Select
+                + self.OptionsTextMargin * self.Select
+                + self.OptionsTextSize
+            ),
+            10 + self.GetTextSize(text, self.OptionsTextSize) - 10,
+            int(
+                self.GetOptionsStarting()
+                + self.OptionsTextSize * self.Select
+                + self.OptionsTextMargin * self.Select
+                + self.OptionsTextSize
+            ),
+            pr.WHITE,
+        )

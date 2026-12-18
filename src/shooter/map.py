@@ -12,7 +12,7 @@ class Part:
 
 
 class Map:
-    def __init__(self, path: str, window_size, player_size: pr.Vector2) -> None:
+    def __init__(self, path: str, window_size=pr.vector2_zero(), player_size=pr.vector2_zero()) -> None:
         self.SpawnPoint = pr.vector2_zero()
         self.Colors = [None, pr.WHITE, pr.BEIGE, pr.BLUE, pr.PINK]
         self.Path = path
@@ -25,11 +25,16 @@ class Map:
         self.Parts = self.GetParts()
         self.Hitboxes = self.GetHitboxes()
 
-    def LoadData(self):
+    def LoadData(self, path=None):
+        if not path:
+            path = self.Path
         data = None
-        with open(self.Path, encoding="utf-8") as file:
+        with open(path, encoding="utf-8") as file:
             data = json.load(file)
         return data
+
+    def GetName(self, path):
+        return self.LoadData(path)["name"]
 
     def GetMapData(self):
         return self.Data["data"]

@@ -6,8 +6,10 @@ class Menu:
         self.WindowSize = window_size
         self.Select = 0
         self.Options = []
+        self.OptionsTextSize = 25
+        self.OptionsTextMargin = 10
         self.Title = "None"
-        self.TitleTextSize = 30
+        self.TitleTextSize = 25
         self.TitleMargin = int(self.TitleTextSize / 5)
         self.TitleLineThickness = 3
         self.TitleLineWallMargin = 50
@@ -25,6 +27,18 @@ class Menu:
 
     def GetTextSize(self, text: str, font_size: int) -> int:
         return pr.measure_text(text, font_size) + 10
+
+    def GetOptionsSize(self):
+        return (self.OptionsTextSize + self.OptionsTextMargin) * len(self.Options)
+
+    def GetOptionsStarts(self):
+        return self.TitleTextSize + self.TitleMargin + self.TitleLineThickness
+
+    def GetOptionsArea(self):
+        return self.WindowSize.y - self.GetOptionsStarts()
+
+    def GetOptionsStarting(self):
+        return self.GetOptionsArea() / 2 + self.GetOptionsStarts() - self.GetOptionsSize() / 2
 
     def DrawTitle(self):
         pr.draw_text(

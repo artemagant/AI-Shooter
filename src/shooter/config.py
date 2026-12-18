@@ -10,9 +10,9 @@ class Config:
         except OSError:
             pass
         if not data:
-            data = {"debugging": False}
+            data = {"debugging": False, "map": "./Maps/map.json"}
         return data
 
-    def SaveData(self, path="./src/config.json", debugging: bool = False):
+    def SaveData(self, path="./src/config.json", debugging: bool = False, map_path="./Maps/map.json"):
         with open(path, encoding="utf-8", mode="w") as file:
-            json.dump({"debugging": debugging}, file)
+            json.dump({"debugging": debugging, "map": map_path}, file)

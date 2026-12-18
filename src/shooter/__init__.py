@@ -2,6 +2,7 @@ import pyray as pr
 
 from shooter.game import Game
 from shooter.map import Map
+from shooter.menu_about import MenuAbout
 from shooter.menu_main import MenuMain
 from shooter.menu_neuralnetwork import MenuNeuralNetwork
 from shooter.menu_settings import MenuSettings
@@ -52,6 +53,7 @@ game = Game(map=map, walls=walls, player=player.Copy(), enemy=enemy.Copy())
 menu_main = MenuMain(window_size)
 menu_settings = MenuSettings(window_size)
 menu_neuralnetwork = MenuNeuralNetwork(window_size)
+menu_about = MenuAbout(window_size)
 
 state = "menu"
 
@@ -75,6 +77,8 @@ def main() -> None:
                 menu_settings.Frame()
             case "neural-network":
                 menu_neuralnetwork.Frame()
+            case "about":
+                menu_about.Frame()
 
         # Draw
         pr.begin_drawing()
@@ -96,6 +100,9 @@ def main() -> None:
             case "neural-network":
                 menu_neuralnetwork.Draw()
                 state = menu_neuralnetwork.State()
+            case "about":
+                menu_about.Draw()
+                state = menu_about.State()
             case "quit":
                 pr.end_drawing()
                 break

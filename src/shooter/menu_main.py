@@ -6,12 +6,53 @@ from shooter.menu import Menu
 class MenuMain(Menu):
     def __init__(self, window_size: pr.Vector2) -> None:
         super().__init__(window_size)
-        self.Options = ["Start", "Settings", "Neural Network", "Quit"]
-        self.OptionsTextSize = 50
+        self.Options = ["Start", "Settings", "Neural Network", "About", "Quit"]
+        self.OptionsTextSize = 40
         self.OptionsTextMargin = 10
         self.OptionsTextColor = pr.WHITE
         self.Title = "AI Battle"
-        self.TitleTextSize = 50
+        self.TitleTextSize = 75
+        self.TitleMargin = 10
+
+        self.OptionsAreaStarts = self.TitleTextSize - self.TitleMargin * 2
+        self.OptionsArea = len(self.Options) * self.OptionsTextSize + len(self.Options) * self.OptionsTextMargin
+        self.OptionsAreaStartMargin = (self.WindowSize.y - self.OptionsAreaStarts - self.OptionsArea) / 4
+
+        self.FirstOptionYPosition = (
+            self.TitleTextSize
+            + self.TitleTextSize
+            + self.TitleMargin
+            + self.OptionsTextMargin * 0
+            + self.OptionsAreaStartMargin
+            + self.OptionsTextSize * 0
+            + self.OptionsTextSize
+        )
+        self.AnotherThingi = (self.FirstOptionYPosition - self.OptionsAreaStarts) / 4
+
+    def DrawSelectedUnderline(self):
+        text_size = self.GetTextSize(self.Options[self.Select], self.OptionsTextSize)
+        pr.draw_line_ex(
+            pr.Vector2(
+                self.WindowSize.x / 2 - text_size / 2,
+                int(
+                    self.GetOptionsStarting()
+                    + self.OptionsTextSize * self.Select
+                    + self.OptionsTextMargin * self.Select
+                    + self.OptionsTextSize
+                ),
+            ),
+            pr.Vector2(
+                self.WindowSize.x / 2 + text_size / 2 - 10,
+                int(
+                    self.GetOptionsStarting()
+                    + self.OptionsTextSize * self.Select
+                    + self.OptionsTextMargin * self.Select
+                    + self.OptionsTextSize
+                ),
+            ),
+            2,
+            pr.WHITE,
+        )
 
     def Draw(self) -> None:
         super().Draw()
@@ -20,29 +61,11 @@ class MenuMain(Menu):
             pr.draw_text(
                 self.Options[i],
                 int(self.WindowSize.x / 2 - text_size / 2),
-                int(self.WindowSize.y / 2.5 + self.OptionsTextSize * i + self.OptionsTextMargin * i),
+                int(self.GetOptionsStarting() + self.OptionsTextSize * i + self.OptionsTextMargin * i),
                 self.OptionsTextSize,
                 self.OptionsTextColor,
             )
-            if i == self.Select:
-                pr.draw_line_ex(
-                    pr.Vector2(
-                        self.WindowSize.x / 2 - text_size / 2,
-                        self.WindowSize.y / 2.5
-                        + self.OptionsTextSize * i
-                        + self.OptionsTextMargin * i
-                        + self.OptionsTextSize,
-                    ),
-                    pr.Vector2(
-                        self.WindowSize.x / 2 + text_size / 2 - 10,
-                        self.WindowSize.y / 2.5
-                        + self.OptionsTextSize * i
-                        + self.OptionsTextMargin * i
-                        + self.OptionsTextSize,
-                    ),
-                    2,
-                    pr.WHITE,
-                )
+        self.DrawSelectedUnderline()
 
     def State(self) -> str:
         if pr.is_key_down(pr.KeyboardKey.KEY_ENTER):
@@ -54,6 +77,8 @@ class MenuMain(Menu):
                 case 2:
                     return "neural-network"
                 case 3:
+                    return "about"
+                case 4:
                     return "quit"
                 case _:
                     pass
