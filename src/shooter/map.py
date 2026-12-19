@@ -12,8 +12,9 @@ class Part:
 
 
 class Map:
-    def __init__(self, path: str, window_size=pr.vector2_zero(), player_size=pr.vector2_zero()) -> None:
-        self.SpawnPoint = pr.vector2_zero()
+    def __init__(self, path: str, window_size=pr.Vector2(0, 0), player_size=pr.Vector2(0, 0)) -> None:
+        self.PlayerSpawnPoint = pr.vector2_zero()
+        self.EnemySpawnPoint = pr.vector2_zero()
         self.Colors = [None, pr.WHITE, pr.BEIGE, pr.BLUE, pr.PINK]
         self.Path = path
         self.PlayerSize = player_size
@@ -57,7 +58,7 @@ class Map:
         parts = []
         for x in range(int(self.MapSize.x)):
             for y in range(int(self.MapSize.y)):
-                if self.MapData[y][x] != 0 and self.MapData[y][x] != 9:
+                if not self.MapData[y][x] in (0, 8, 9):
                     parts.append(
                         Part(
                             pr.Rectangle(self.PartSize.x * x, self.PartSize.y * y, self.PartSize.x, self.PartSize.y),
@@ -65,7 +66,13 @@ class Map:
                         )
                     )
                 elif self.MapData[y][x] == 9:
-                    self.SpawnPoint = pr.Vector2(
+                    self.PlayerSpawnPoint = pr.Vector2(
+                        self.PartSize.x * x + self.PartSize.x / 2 - self.PlayerSize.x / 2,
+                        self.PartSize.y * y + self.PartSize.y / 2 - self.PlayerSize.y / 2,
+                    )
+                    parts.append(None)
+                elif self.MapData[y][x] == 8:
+                    self.EnemySpawnPoint = pr.Vector2(
                         self.PartSize.x * x + self.PartSize.x / 2 - self.PlayerSize.x / 2,
                         self.PartSize.y * y + self.PartSize.y / 2 - self.PlayerSize.y / 2,
                     )
@@ -100,13 +107,13 @@ class Map:
                 part.Rect.x, part.Rect.y + self.PartSize.y - self.PartSize.y / 10, self.PartSize.x, self.PartSize.y / 10
             )
 
-            if x > 0 and self.MapData[y][x - 1] in (0, 9):
+            if x > 0 and self.MapData[y][x - 1] in (0, 8, 9):
                 hitboxes[0].append(left_wall)
-            if x + 1 < self.MapSize.x and self.MapData[y][x + 1] in (0, 9):
+            if x + 1 < self.MapSize.x and self.MapData[y][x + 1] in (0, 8, 9):
                 hitboxes[2].append(right_wall)
             if y > 0 and self.MapData[y - 1][x] in (0, 9):
                 hitboxes[1].append(top_wall)
-            if y + 1 < self.MapSize.y and self.MapData[y + 1][x] in (0, 9):
+            if y + 1 < self.MapSize.y and self.MapData[y + 1][x] in (0, 8, 9):
                 hitboxes[3].append(bottom_wall)
 
         return hitboxes
@@ -120,4 +127,4 @@ class Map:
         if Config.LoadData(Config())["debugging"]:
             for hitboxes in self.Hitboxes:
                 for hitbox in hitboxes:
-                    pr.draw_rectangle_rec(hitbox, pr.PINK)
+                    pr.draw_rectangle_lines_ex(hitbox, 1, pr.PINK)

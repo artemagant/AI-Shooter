@@ -12,3 +12,7 @@ class Bullet(Entity):
     def Frame(self) -> None:
         self.Direction = pr.vector2_normalize(self.Direction)
         return super().Frame()
+
+    def Draw(self) -> None:
+        super().Draw()
+        pr.draw_rectangle_lines_ex(self.Rect, 1, pr.PINK)

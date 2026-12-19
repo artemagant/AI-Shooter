@@ -1,6 +1,5 @@
 import pyray as pr
 
-from shooter.config import Config
 from shooter.player_like import PlayerLike
 
 
@@ -22,7 +21,7 @@ class Collisions:
 
     def CheckCollisionsOfPlayerLikeAndWalls(self, walls, player) -> PlayerLike:
         for wall in walls:
-            if pr.check_collision_recs(player.Rect, wall):
+            if pr.check_collision_circle_rec(player.GetCenter(), player.GetRadius(), wall):
                 index = walls.index(wall)
                 if index == 0:
                     player.Rect.x = player.Rect.x + 5
@@ -59,7 +58,10 @@ class Collisions:
     def CheckCollisionsOfPlayerLikeAndBullets(self, player_like: PlayerLike, bullets):
         removed_bullets = []
         for bullet in bullets:
-            if pr.check_collision_recs(player_like.Rect, bullet.Rect) and player_like.Name != bullet.Name:
+            if (
+                pr.check_collision_circle_rec(player_like.GetCenter(), player_like.GetRadius(), bullet.Rect)
+                and player_like.Name != bullet.Name
+            ):
                 player_like.HP -= bullet.Damage
                 removed_bullets.append(bullet)
         for bullet in removed_bullets:

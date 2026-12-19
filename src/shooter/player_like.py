@@ -1,6 +1,7 @@
 import pyray as pr
 
 from shooter.bullet import Bullet
+from shooter.config import Config
 from shooter.entity import Entity
 
 
@@ -84,3 +85,8 @@ class PlayerLike(Entity):
         self.BulletSize = new.BulletSize
         self.BulletColor = new.BulletColor
         self.BulletSpeed = new.BulletSpeed
+
+    def Draw(self) -> None:
+        super().Draw()
+        if Config.LoadData(Config())["debugging"]:
+            pr.draw_circle_lines_v(self.GetCenter(), self.GetRadius(), pr.PINK)

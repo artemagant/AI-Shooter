@@ -49,7 +49,7 @@ class MenuSettings(Menu):
                 text = f"{self.Options[i]}: {Map.GetMapName(Map(self.Values[1]))}"
             pr.draw_text(
                 text,
-                10,
+                int(self.WindowSize.x / 2 - self.GetTextSize(text, self.OptionsTextSize) / 2),
                 int(self.GetOptionsStarting() + self.OptionsTextSize * i + self.OptionsTextMargin * i),
                 self.OptionsTextSize,
                 pr.WHITE,
@@ -58,14 +58,16 @@ class MenuSettings(Menu):
         if self.Select == 1:
             text = f"{self.Options[i]}: {Map.GetMapName(Map(self.Values[1]))}"
         pr.draw_line(
-            10,
+            int(self.WindowSize.x / 2 - self.GetTextSize(text, self.OptionsTextSize) / 2),
             int(
                 self.GetOptionsStarting()
                 + self.OptionsTextSize * self.Select
                 + self.OptionsTextMargin * self.Select
                 + self.OptionsTextSize
             ),
-            10 + self.GetTextSize(text, self.OptionsTextSize) - 10,
+            int(self.WindowSize.x / 2 - self.GetTextSize(text, self.OptionsTextSize) / 2)
+            + self.GetTextSize(text, self.OptionsTextSize)
+            - 10,
             int(
                 self.GetOptionsStarting()
                 + self.OptionsTextSize * self.Select

@@ -24,21 +24,21 @@ window_size = pr.Vector2(800, 450)
 
 map = Map("./Maps/map.json", window_size, pr.Vector2(25, 25))
 
-player_rect = pr.Rectangle(map.SpawnPoint.x, map.SpawnPoint.y, 25, 25)
+player_rect = pr.Rectangle(map.PlayerSpawnPoint.x, map.PlayerSpawnPoint.y, 25, 25)
 player: PlayerLike = PlayerLike(
     rect=pr.Rectangle(player_rect.x, player_rect.y, player_rect.width, player_rect.height),
     speed=5,
     color=pr.WHITE,
     name="Player",
-    shooting_cooldown=1,
+    shooting_cooldown=0.2,
     max_hp=100,
-    damage=10,
+    damage=5,
     bullet_size=pr.Vector2(7, 7),
     bullet_color=pr.LIGHTGRAY,
     bullet_speed=10,
 )
 
-enemy = PlayerLike(rect=pr.Rectangle(100, 100, 10, 10), name="Enemy")
+enemy = PlayerLike(rect=pr.Rectangle(map.EnemySpawnPoint.x, map.EnemySpawnPoint.y, 25, 25), name="Enemy", color=pr.GRAY)
 
 walls = [
     pr.Rectangle(0 - 10, 0 - 10, 10, window_size.y + 20),
