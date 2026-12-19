@@ -71,7 +71,7 @@ def main() -> None:
                 shooting_direction = Player.GetShootingDirection(Player())
                 is_shooting = Player.GetIsShooting(Player(), shooting_direction)
                 game.Frame(GameAction(direction, shooting_direction, is_shooting))
-                if game.Enemy.Dead:
+                if game.Enemy.Dead or game.Player.Dead:
                     game.Update(map, walls, player.Copy(), enemy.Copy())
             case "menu":
                 menu_main.Frame()
