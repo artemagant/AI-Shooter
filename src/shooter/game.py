@@ -15,17 +15,25 @@ class Game:
         self.Enemy = enemy
         self.Bullets = []
 
-    def Frame(self, action):
-        self.Player.Direction = pr.Vector2(action.DirectionX, action.DirectionY)
-        if action.IsShooting:
-            shooting_direction = pr.Vector2(action.ShootingDirectionX, action.ShootingDirectionY)
+    def Frame(self, player_action, enemy_action):
+        self.Player.Direction = pr.Vector2(player_action.DirectionX, player_action.DirectionY)
+        if player_action.IsShooting:
+            shooting_direction = pr.Vector2(player_action.ShootingDirectionX, player_action.ShootingDirectionY)
             self.Player.ShootingDirection = shooting_direction
             bullet = self.Player.Shoot(shooting_direction)
+            if bullet:
+                self.Bullets.append(bullet)
+        self.Enemy.Direction = pr.Vector2(enemy_action.DirectionX, enemy_action.DirectionY)
+        if enemy_action.IsShooting:
+            shooting_direction = pr.Vector2(enemy_action.ShootingDirectionX, enemy_action.ShootingDirectionY)
+            self.Enemy.ShootingDirection = shooting_direction
+            bullet = self.Enemy.Shoot(shooting_direction)
             if bullet:
                 self.Bullets.append(bullet)
         for bullet in self.Bullets:
             bullet.Frame()
         self.Player.Frame()
+        self.Enemy.Frame()
 
         self.Bullets = Collisions.CheckCollisionsOfBulletsWithWallsAndParts(
             self=Collisions(), bullets=self.Bullets, walls=self.Walls, map=self.Map
@@ -41,9 +49,6 @@ class Game:
         self.Bullets = Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Player, self.Bullets)[1]
         self.Bullets = Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Enemy, self.Bullets)[1]
 
-        if self.Enemy.HP <= 0:
-            self.Enemy.Dead = True
-
     def DrawStats(self):
         pr.draw_text(f"{self.Player.HP}/{self.Player.MaxHP}", 100, 12, 25, pr.RED)
         text = f"{int(self.Enemy.HP)}/{int(self.Enemy.MaxHP)}"
@@ -56,13 +61,13 @@ class Game:
         )
 
     def Draw(self):
+        for bullet in self.Bullets:
+            bullet.Draw()
         if not self.Player.Dead:
             self.Player.Draw()
         if not self.Enemy.Dead:
             self.Enemy.Draw()
         self.Map.Draw()
-        for bullet in self.Bullets:
-            bullet.Draw()
         self.DrawStats()
         if Config.LoadData(Config())["debugging"]:
             pr.draw_text(f"{round(1 / pr.get_frame_time(), 5)}", 10, 10, 10, pr.PINK)

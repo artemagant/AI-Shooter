@@ -70,9 +70,31 @@ def main() -> None:
                 direction = Player.GetDirection(Player())
                 shooting_direction = Player.GetShootingDirection(Player())
                 is_shooting = Player.GetIsShooting(Player(), shooting_direction)
-                game.Frame(GameAction(direction, shooting_direction, is_shooting))
+                game.Frame(
+                    GameAction(direction, shooting_direction, is_shooting),
+                    GameAction(
+                        pr.vector2_multiply(direction, pr.Vector2(-1, -1)),
+                        pr.vector2_multiply(shooting_direction, pr.Vector2(-1, -1)),
+                        is_shooting,
+                    ),
+                )
                 if game.Enemy.Dead or game.Player.Dead:
                     game.Update(map, walls, player.Copy(), enemy.Copy())
+            case "player_mirror":
+                direction = Player.GetDirection(Player())
+                shooting_direction = Player.GetShootingDirection(Player())
+                is_shooting = Player.GetIsShooting(Player(), shooting_direction)
+                game.Frame(
+                    GameAction(direction, shooting_direction, is_shooting),
+                    GameAction(
+                        pr.vector2_multiply(direction, pr.Vector2(-1, -1)),
+                        pr.vector2_multiply(shooting_direction, pr.Vector2(-1, -1)),
+                        is_shooting,
+                    ),
+                )
+                if game.Enemy.Dead or game.Player.Dead:
+                    game.Update(map, walls, player.Copy(), enemy.Copy())
+
             case "menu":
                 menu_main.Frame()
             case "settings":

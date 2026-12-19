@@ -63,6 +63,8 @@ class Collisions:
                 and player_like.Name != bullet.Name
             ):
                 player_like.HP -= bullet.Damage
+                if player_like.HP <= 0:
+                    player_like.Dead = True
                 removed_bullets.append(bullet)
         for bullet in removed_bullets:
             bullets.remove(bullet)

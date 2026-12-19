@@ -2,7 +2,7 @@ import pyray as pr
 
 
 class Entity:
-    def __init__(self, rect=None, speed=10.0, color=pr.WHITE, name="None") -> None:
+    def __init__(self, rect=None, speed=5.0, color=pr.WHITE, name="None") -> None:
         if not rect:
             self.Rect = pr.Rectangle(0, 0, 10, 10)
         else:
