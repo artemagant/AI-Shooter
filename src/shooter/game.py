@@ -7,7 +7,8 @@ from shooter.player_like import PlayerLike
 
 
 class Game:
-    def __init__(self, map: Map, walls, player: PlayerLike, enemy: PlayerLike) -> None:
+    def __init__(self, window_size: pr.Vector2, map: Map, walls, player: PlayerLike, enemy: PlayerLike) -> None:
+        self.WindowSize = window_size
         self.Map = map
         self.Walls = walls
         self.Player = player
@@ -43,6 +44,17 @@ class Game:
         if self.Enemy.HP <= 0:
             self.Enemy.Dead = True
 
+    def DrawStats(self):
+        pr.draw_text(f"{self.Player.HP}/{self.Player.MaxHP}", 100, 12, 25, pr.RED)
+        text = f"{int(self.Enemy.HP)}/{int(self.Enemy.MaxHP)}"
+        pr.draw_text(
+            text,
+            int(self.WindowSize.x - 100 - pr.measure_text(text, 25)),
+            int(self.WindowSize.y - 12 - 25),
+            25,
+            pr.RED,
+        )
+
     def Draw(self):
         if not self.Player.Dead:
             self.Player.Draw()
@@ -51,8 +63,9 @@ class Game:
         self.Map.Draw()
         for bullet in self.Bullets:
             bullet.Draw()
+        self.DrawStats()
         if Config.LoadData(Config())["debugging"]:
-            pr.draw_text(f"{round(1 / pr.get_frame_time(), 5)}", 10, 10, 10, pr.RED)
+            pr.draw_text(f"{round(1 / pr.get_frame_time(), 5)}", 10, 10, 10, pr.PINK)
 
     def Update(self, map: Map, walls, player: PlayerLike, enemy: PlayerLike):
         self.Map = map

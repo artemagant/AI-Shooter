@@ -48,7 +48,7 @@ walls = [
 ]
 debuging = False
 
-game = Game(map=map, walls=walls, player=player.Copy(), enemy=enemy.Copy())
+game = Game(window_size, map=map, walls=walls, player=player.Copy(), enemy=enemy.Copy())
 
 menu_main = MenuMain(window_size)
 menu_settings = MenuSettings(window_size)
@@ -71,6 +71,8 @@ def main() -> None:
                 shooting_direction = Player.GetShootingDirection(Player())
                 is_shooting = Player.GetIsShooting(Player(), shooting_direction)
                 game.Frame(GameAction(direction, shooting_direction, is_shooting))
+                if game.Enemy.Dead:
+                    game.Update(map, walls, player.Copy(), enemy.Copy())
             case "menu":
                 menu_main.Frame()
             case "settings":
