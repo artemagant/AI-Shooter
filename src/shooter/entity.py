@@ -27,3 +27,6 @@ class Entity:
         self.Speed = new.Speed
         self.Color = new.Color
         self.Direction = new.Direction
+
+    def GetPosition(self):
+        return pr.Vector2(self.Rect.x, self.Rect.y)

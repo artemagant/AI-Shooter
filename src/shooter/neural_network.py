@@ -47,7 +47,7 @@ class ActivationSowtmax:
 class Save:
     def __init__(self, path="Models/model.npz") -> None:
         self.Path = path
-        self.BestScore = 0
+        self.BestScore = float("-inf")
         self.Layers = []
 
     def Save(self) -> None:
@@ -78,7 +78,7 @@ class Save:
 
 
 class NeuralNetwork:
-    def __init__(self, AmountOfInputs, path="Models/model.npz") -> None:
+    def __init__(self, AmountOfInputs, game: Game, path="Models/model.npz") -> None:
         self.Layer1 = Layer(AmountOfInputs, 32)
         self.Layer2 = Layer(32, 16)
         self.Layer3 = Layer(16, 5)
@@ -87,6 +87,7 @@ class NeuralNetwork:
         self.Activation3 = ActivationSowtmax()
         self.Path = path
         self.Save = Save(path)
+        self.Game = game
 
     def Mutate(self, strength=0.03):
         self.Layer1 = self.Layer1.Mutated(strength)
@@ -99,7 +100,6 @@ class NeuralNetwork:
         self.Layer2.Forward(self.Activation1.Output)
         self.Activation2.Forward(self.Layer2.Output)
         self.Layer3.Forward(self.Activation2.Output)
-        self.Activation3.Forward(self.Layer3.Output)
         output = self.Layer3.Output[0]
         self.Output = [
             float(np.tanh(output[0])),
@@ -108,6 +108,15 @@ class NeuralNetwork:
             float(np.tanh(output[3])),
             float(1 / (1 + np.exp(-output[4]))),
         ]
+
+    def GetAction(self, input):
+        self.Forward(input)
+        action = GameAction(
+            pr.Vector2(GetDirection(self.Output[0]), GetDirection(self.Output[1])),
+            pr.Vector2(GetDirection(self.Output[2]), GetDirection(self.Output[3])),
+            self.Output[4] > 0.5,
+        )
+        return action
 
     def SaveModel(self):
         self.Save.Save()
@@ -129,54 +138,40 @@ def GetDirection(value):
         return -1
     if value > 0.33:
         return 1
-    return 1
+    return 0
 
 
-def Neural(game: Game):
-    player_rect = pr.Rectangle(game.Map.PlayerSpawnPoint.x, game.Map.PlayerSpawnPoint.y, 25, 25)
-    player: PlayerLike = PlayerLike(
-        rect=pr.Rectangle(player_rect.x, player_rect.y, player_rect.width, player_rect.height),
-        speed=5,
-        color=pr.WHITE,
-        name="Player",
-        shooting_cooldown=0.2,
-        max_hp=100,
-        damage=5,
-        bullet_size=pr.Vector2(7, 7),
-        bullet_color=pr.LIGHTGRAY,
-        bullet_speed=10,
-    )
+class Neural:
+    def __init__(self, game: Game) -> None:
+        self.Game = game
+        self.PlayerNetwork = NeuralNetwork(len(game.Describe(game.Player)), game)
+        self.EnemyNetwork = NeuralNetwork(len(game.Describe(game.Enemy)), game)
+        self.PlayerNetwork.LoadModel()
+        self.EnemyNetwork.LoadModel()
 
-    enemy = PlayerLike(
-        rect=pr.Rectangle(game.Map.EnemySpawnPoint.x, game.Map.EnemySpawnPoint.y, 25, 25), name="Enemy", color=pr.GRAY
-    )
-    print(f"Loading {'Models/model.npz'}")
-    player_network = NeuralNetwork(len(game.Describe(game.Player)))
-    player_network.LoadModel()
-    enemy_network = NeuralNetwork(len(game.Describe(game.Enemy)))
-    enemy_network.LoadModel()
-    for _ in tqdm(range(1000)):
-        player_network.Mutate()
-        for _ in range(100):
+    def PlayGame(self, frames=15000):
+        self.PlayerNetwork.Mutate()
+        game = Game(
+            self.Game.WindowSize, self.Game.Map, self.Game.Walls, self.Game.Player.Copy(), self.Game.Enemy.Copy()
+        )
+        for _ in range(frames):
             if game.Enemy.Dead or game.Player.Dead:
                 break
-            player_network.Forward(game.Describe(game.Player))
-            enemy_network.Forward(game.Describe(game.Enemy))
-            player_action = GameAction(
-                pr.Vector2(GetDirection(player_network.Output[0]), GetDirection(player_network.Output[1])),
-                pr.Vector2(GetDirection(player_network.Output[2]), GetDirection(player_network.Output[3])),
-                player_network.Output[4],
+            game.Frame(
+                self.PlayerNetwork.GetAction(game.Describe(game.Player)),
+                self.EnemyNetwork.GetAction(game.Describe(game.Enemy)),
             )
-            enemy_action = GameAction(
-                pr.Vector2(GetDirection(enemy_network.Output[0]), GetDirection(enemy_network.Output[1])),
-                pr.Vector2(GetDirection(enemy_network.Output[2]), GetDirection(enemy_network.Output[3])),
-                enemy_network.Output[4],
-            )
-            game.Frame(player_action, enemy_action)
-        if game.Score > player_network.Save.BestScore:
-            player_network.SaveModel()
-            enemy_network.LoadModel()
-            print(f"\nFound new weights with score {game.Score}")
+        if game.Score > self.PlayerNetwork.Save.BestScore:
+            self.PlayerNetwork.Save.BestScore = game.Score
+            self.PlayerNetwork.SaveModel()
+            self.EnemyNetwork.LoadModel()
+            print(f"\nFound new weights with score {self.PlayerNetwork.Save.BestScore}")
         else:
-            player_network.LoadModel()
-        game.Update(game.Map, game.Walls, player.Copy(), enemy.Copy())
+            self.PlayerNetwork.LoadModel()
+
+
+def _Neural(game: Game):
+    print(f"Loading {'Models/model.npz'}")
+    neural = Neural(game)
+    for _ in tqdm(range(1000)):
+        neural.PlayGame(10)

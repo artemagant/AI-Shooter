@@ -63,6 +63,30 @@ class Game:
         if enemy_last.HP > self.Enemy.HP:
             self.Score += 10
 
+        self.Score -= 0.0001 * pr.vector2_distance(
+            pr.Vector2(self.Player.Rect.x, self.Player.Rect.y), pr.Vector2(self.Enemy.Rect.x, self.Enemy.Rect.y)
+        )
+
+        if (
+            self.Player.GetPosition().x - self.Enemy.GetPosition().x > 0
+            and self.Player.ShootingDirection.x in (0, -1)
+            or self.Player.GetPosition().x - self.Enemy.GetPosition().x < 0
+            and self.Player.ShootingDirection.x in (0, 1)
+        ):
+            self.Score += 1
+        else:
+            self.Score -= 0.1
+
+        if (
+            self.Player.GetPosition().y - self.Enemy.GetPosition().y > 0
+            and self.Player.ShootingDirection.y in (0, -1)
+            or self.Player.GetPosition().y - self.Enemy.GetPosition().y < 0
+            and self.Player.ShootingDirection.y in (0, 1)
+        ):
+            self.Score += 1
+        else:
+            self.Score -= 0.1
+
     def DrawStats(self):
         pr.draw_text(f"{int(self.Player.HP)}/{int(self.Player.MaxHP)}", 100, 12, 25, pr.RED)
         text = f"{int(self.Enemy.HP)}/{int(self.Enemy.MaxHP)}"
@@ -97,7 +121,7 @@ class Game:
     def State(self) -> str:
         if pr.is_key_down(pr.KeyboardKey.KEY_ESCAPE):
             return "menu"
-        return "player"
+        return "player_neural"
 
     def Describe(self, player_like: PlayerLike):
         around = self.Map.GetMapAround(pr.Vector2(player_like.Rect.x, player_like.Rect.y))

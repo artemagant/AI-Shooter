@@ -6,7 +6,7 @@ from shooter.menu_about import MenuAbout
 from shooter.menu_main import MenuMain
 from shooter.menu_neuralnetwork import MenuNeuralNetwork
 from shooter.menu_settings import MenuSettings
-from shooter.neural_network import Neural
+from shooter.neural_network import Neural, _Neural
 from shooter.player import Player
 from shooter.player_like import PlayerLike
 
@@ -64,24 +64,22 @@ def main() -> None:
     pr.set_target_fps(fps)
     pr.set_exit_key(0)
     global state
+    neural = Neural(game)
     while not pr.window_should_close():
         # Update
         match state:
-            case "player":
+            case "player_neural":
                 direction = Player.GetDirection(Player())
                 shooting_direction = Player.GetShootingDirection(Player())
                 is_shooting = Player.GetIsShooting(Player(), shooting_direction)
                 game.Frame(
                     GameAction(direction, shooting_direction, is_shooting),
-                    GameAction(
-                        pr.vector2_multiply(direction, pr.Vector2(-1, -1)),
-                        pr.vector2_multiply(shooting_direction, pr.Vector2(-1, -1)),
-                        is_shooting,
-                    ),
+                    neural.EnemyNetwork.GetAction(game.Describe(game.Enemy)),
                 )
                 if game.Enemy.Dead or game.Player.Dead:
                     game.Update(map, walls, player.Copy(), enemy.Copy())
             case "player_mirror":
+                print(1)
                 direction = Player.GetDirection(Player())
                 shooting_direction = Player.GetShootingDirection(Player())
                 is_shooting = Player.GetIsShooting(Player(), shooting_direction)
@@ -111,7 +109,7 @@ def main() -> None:
         pr.clear_background(pr.BLACK)
 
         match state:
-            case "player":
+            case "player_neural":
                 game.Draw()
                 state = game.State()
             case "player_mirror":
@@ -144,4 +142,4 @@ def main() -> None:
 
 
 def neural():
-    Neural(game)
+    _Neural(game)

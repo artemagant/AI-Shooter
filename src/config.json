@@ -1,3 +1,1 @@
-{
-  "debugging": true, "map": "./Maps/map.json", "mode": "player_mirror", "model_path": "./Models/model.npz"
-}
+{"debugging": false, "map": "./Maps/map.json", "mode": "player_mirror", "model_path": "./Models/model.npz"}
