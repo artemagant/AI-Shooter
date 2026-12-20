@@ -1,3 +1,4 @@
+import numpy as np
 import pyray as pr
 
 from shooter.collisions import Collisions
@@ -83,3 +84,8 @@ class Game:
         if pr.is_key_down(pr.KeyboardKey.KEY_ESCAPE):
             return "menu"
         return "player"
+
+    def Describe(self, player_like: PlayerLike):
+        around = self.Map.GetMapAround(pr.Vector2(player_like.Rect.x, player_like.Rect.y))
+        print(around)
+        return np.array([], dtype=np.float32)

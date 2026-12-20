@@ -5,7 +5,7 @@ class Menu:
     def __init__(self, window_size) -> None:
         self.WindowSize = window_size
         self.Select = 0
-        self.Options = []
+        self.Options = [" "]
         self.OptionsTextSize = 25
         self.OptionsTextMargin = 10
         self.OptionsTextColor = pr.WHITE

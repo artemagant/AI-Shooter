@@ -8,6 +8,8 @@ from shooter.menu import Menu
 class MenuSettings(Menu):
     def __init__(self, window_size) -> None:
         super().__init__(window_size)
+        self.Options = []
+
         self.Title = "Settings"
         self.TitleLineWallMargin = 20
 
@@ -19,8 +21,6 @@ class MenuSettings(Menu):
         for config in self.ConfigList:
             self.Options.append(config[0])
             self.Values.append(config[1])
-
-        print(self.GetOptionsSize())
 
     def UpdateValues(self):
         self.ConfigList = list(Config().LoadData().items())

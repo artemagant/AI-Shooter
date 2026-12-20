@@ -9,12 +9,25 @@ class MenuNeuralNetwork(Menu):
         self.Title = "Neural Network"
         self.TitleLineWallMargin = 20
 
-        self.Options = ["Model Path", "", "", "TRAIN"]
+        self.Options = ["Model Path", "", "TRAIN"]
+
+        self.LogsMargin = 20
+        self.LogsTextSize = 15
+        self.LogsTextColor = pr.GRAY
 
     def State(self):
         if pr.is_key_down(pr.KeyboardKey.KEY_ESCAPE):
             return "menu"
         return "neural-network"
+
+    def DrawLogs(self):
+        pr.draw_text(
+            "found new weights with score of 100. Saving",
+            485,
+            self.TitleTextSize + self.TitleLineThickness + self.LogsMargin,
+            self.LogsTextSize,
+            self.LogsTextColor,
+        )
 
     def Draw(self) -> None:
         super().Draw()
@@ -28,3 +41,4 @@ class MenuNeuralNetwork(Menu):
                 self.OptionsTextColor,
             )
         self.DrawSelectedUnderline()
+        self.DrawLogs()

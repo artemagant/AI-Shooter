@@ -1,4 +1,5 @@
 import json
+import math
 
 import pyray as pr
 
@@ -128,3 +129,19 @@ class Map:
             for hitboxes in self.Hitboxes:
                 for hitbox in hitboxes:
                     pr.draw_rectangle_lines_ex(hitbox, 1, pr.PINK)
+
+    def GetMapAround(self, position: pr.Vector2):
+        parts = []
+        for x in range(int(self.MapSize.x)):
+            for y in range(int(self.MapSize.y)):
+                part = [pr.Vector2(self.PartSize.x * x, self.PartSize.y * y), self.MapData[y][x]]
+                if pr.vector2_distance(position, part[0]) < 2 * math.sqrt((self.PartSize.x**2 + self.PartSize.y**2)):
+                    parts.append(part)
+        ret = []
+        for i in range(16):
+            if i < len(parts):
+                ret.append(parts[i][1])
+            else:
+                ret.append(9)
+
+        return ret
