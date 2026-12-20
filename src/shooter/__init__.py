@@ -19,7 +19,7 @@ class GameAction:
         self.IsShooting = is_shooting
 
 
-fps = 60
+fps = 59
 window_size = pr.Vector2(800, 450)
 
 map = Map("./Maps/map.json", window_size, pr.Vector2(25, 25))
