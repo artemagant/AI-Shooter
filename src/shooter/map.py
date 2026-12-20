@@ -142,6 +142,6 @@ class Map:
             if i < len(parts):
                 ret.append(parts[i][1])
             else:
-                ret.append(9)
+                ret.append(0)
 
         return ret

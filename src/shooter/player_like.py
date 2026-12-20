@@ -35,7 +35,7 @@ class PlayerLike(Entity):
         self.Dead = False
 
     def Frame(self) -> None:
-        self.Cooldown -= pr.get_frame_time()
+        self.Cooldown -= 1 / 60
         return super().Frame()
 
     def GetCenter(self):

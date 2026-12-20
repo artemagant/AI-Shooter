@@ -6,6 +6,7 @@ from shooter.menu_about import MenuAbout
 from shooter.menu_main import MenuMain
 from shooter.menu_neuralnetwork import MenuNeuralNetwork
 from shooter.menu_settings import MenuSettings
+from shooter.neural_network import Neural
 from shooter.player import Player
 from shooter.player_like import PlayerLike
 
@@ -140,3 +141,7 @@ def main() -> None:
 
         pr.end_drawing()
     pr.close_window()
+
+
+def neural():
+    Neural(game)
