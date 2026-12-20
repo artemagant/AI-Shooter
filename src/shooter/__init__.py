@@ -19,7 +19,7 @@ class GameAction:
         self.IsShooting = is_shooting
 
 
-fps = 59
+fps = 60
 window_size = pr.Vector2(800, 450)
 
 map = Map("./Maps/map.json", window_size, pr.Vector2(25, 25))
@@ -113,6 +113,10 @@ def main() -> None:
             case "player":
                 game.Draw()
                 state = game.State()
+            case "player_mirror":
+                game.Draw()
+                state = game.State()
+
             case "menu":
                 menu_main.Draw()
                 state = menu_main.State()

@@ -50,7 +50,7 @@ class Game:
         self.Bullets = Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Enemy, self.Bullets)[1]
 
     def DrawStats(self):
-        pr.draw_text(f"{self.Player.HP}/{self.Player.MaxHP}", 100, 12, 25, pr.RED)
+        pr.draw_text(f"{int(self.Player.HP)}/{int(self.Player.MaxHP)}", 100, 12, 25, pr.RED)
         text = f"{int(self.Enemy.HP)}/{int(self.Enemy.MaxHP)}"
         pr.draw_text(
             text,

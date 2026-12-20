@@ -57,22 +57,4 @@ class MenuSettings(Menu):
         text = f"{self.Options[self.Select]}: {self.Values[self.Select]}"
         if self.Select == 1:
             text = f"{self.Options[i]}: {Map.GetMapName(Map(self.Values[1]))}"
-        pr.draw_line(
-            int(self.WindowSize.x / 2 - self.GetTextSize(text, self.OptionsTextSize) / 2),
-            int(
-                self.GetOptionsStarting()
-                + self.OptionsTextSize * self.Select
-                + self.OptionsTextMargin * self.Select
-                + self.OptionsTextSize
-            ),
-            int(self.WindowSize.x / 2 - self.GetTextSize(text, self.OptionsTextSize) / 2)
-            + self.GetTextSize(text, self.OptionsTextSize)
-            - 10,
-            int(
-                self.GetOptionsStarting()
-                + self.OptionsTextSize * self.Select
-                + self.OptionsTextMargin * self.Select
-                + self.OptionsTextSize
-            ),
-            pr.WHITE,
-        )
+        self.DrawSelectedUnderline(text)

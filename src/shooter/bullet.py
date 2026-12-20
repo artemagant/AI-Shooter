@@ -1,6 +1,7 @@
 import pyray as pr
 
-from .entity import Entity
+from shooter.config import Config
+from shooter.entity import Entity
 
 
 class Bullet(Entity):
@@ -15,4 +16,5 @@ class Bullet(Entity):
 
     def Draw(self) -> None:
         super().Draw()
-        pr.draw_rectangle_lines_ex(self.Rect, 1, pr.PINK)
+        if Config.LoadData(Config())["debugging"]:
+            pr.draw_rectangle_lines_ex(self.Rect, 1, pr.PINK)

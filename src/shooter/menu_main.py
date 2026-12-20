@@ -1,5 +1,6 @@
 import pyray as pr
 
+from shooter.config import Config
 from shooter.menu import Menu
 
 
@@ -29,31 +30,6 @@ class MenuMain(Menu):
         )
         self.AnotherThingi = (self.FirstOptionYPosition - self.OptionsAreaStarts) / 4
 
-    def DrawSelectedUnderline(self):
-        text_size = self.GetTextSize(self.Options[self.Select], self.OptionsTextSize)
-        pr.draw_line_ex(
-            pr.Vector2(
-                self.WindowSize.x / 2 - text_size / 2,
-                int(
-                    self.GetOptionsStarting()
-                    + self.OptionsTextSize * self.Select
-                    + self.OptionsTextMargin * self.Select
-                    + self.OptionsTextSize
-                ),
-            ),
-            pr.Vector2(
-                self.WindowSize.x / 2 + text_size / 2 - 10,
-                int(
-                    self.GetOptionsStarting()
-                    + self.OptionsTextSize * self.Select
-                    + self.OptionsTextMargin * self.Select
-                    + self.OptionsTextSize
-                ),
-            ),
-            2,
-            pr.WHITE,
-        )
-
     def Draw(self) -> None:
         super().Draw()
         for i in range(len(self.Options)):
@@ -71,7 +47,7 @@ class MenuMain(Menu):
         if pr.is_key_down(pr.KeyboardKey.KEY_ENTER):
             match self.Select:
                 case 0:
-                    return "player"
+                    return Config.LoadData(Config())["mode"]
                 case 1:
                     return "settings"
                 case 2:

@@ -8,6 +8,7 @@ class Menu:
         self.Options = []
         self.OptionsTextSize = 25
         self.OptionsTextMargin = 10
+        self.OptionsTextColor = pr.WHITE
         self.Title = "None"
         self.TitleTextSize = 25
         self.TitleMargin = int(self.TitleTextSize / 5)
@@ -15,15 +16,21 @@ class Menu:
         self.TitleLineWallMargin = 50
 
     def Frame(self):
+        action = 0
         if pr.is_key_pressed(pr.KeyboardKey.KEY_UP):
             self.Select -= 1
+            action = -1
         if pr.is_key_pressed(pr.KeyboardKey.KEY_DOWN):
             self.Select += 1
+            action = 1
 
         if self.Select >= len(self.Options):
             self.Select = 0
         if self.Select < 0:
             self.Select = len(self.Options) - 1
+
+        while self.Options[self.Select] == "":
+            self.Select += action
 
     def GetTextSize(self, text: str, font_size: int) -> int:
         return pr.measure_text(text, font_size) + 10
@@ -54,6 +61,33 @@ class Menu:
             pr.Vector2(self.TitleLineWallMargin, self.TitleTextSize + self.TitleMargin * 2),
             pr.Vector2(self.WindowSize.x - self.TitleLineWallMargin, self.TitleTextSize + self.TitleMargin * 2),
             self.TitleLineThickness,
+            pr.WHITE,
+        )
+
+    def DrawSelectedUnderline(self, text=None):
+        if not text:
+            text = self.Options[self.Select]
+        text_size = self.GetTextSize(text, self.OptionsTextSize)
+        pr.draw_line_ex(
+            pr.Vector2(
+                self.WindowSize.x / 2 - text_size / 2,
+                int(
+                    self.GetOptionsStarting()
+                    + self.OptionsTextSize * self.Select
+                    + self.OptionsTextMargin * self.Select
+                    + self.OptionsTextSize
+                ),
+            ),
+            pr.Vector2(
+                self.WindowSize.x / 2 + text_size / 2 - 10,
+                int(
+                    self.GetOptionsStarting()
+                    + self.OptionsTextSize * self.Select
+                    + self.OptionsTextMargin * self.Select
+                    + self.OptionsTextSize
+                ),
+            ),
+            2,
             pr.WHITE,
         )
 

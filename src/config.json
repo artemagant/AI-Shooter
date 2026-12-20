@@ -1,1 +1,1 @@
-{"debugging": true, "map": "./Maps/map.json"}
+{"debugging": true, "map": "./Maps/map.json", "mode": "player_mirror"}
