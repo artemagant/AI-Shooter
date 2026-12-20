@@ -15,8 +15,13 @@ class Game:
         self.Player = player
         self.Enemy = enemy
         self.Bullets = []
+        self.Score = 0
 
     def Frame(self, player_action, enemy_action):
+
+        player_last = self.Player.Copy()
+        enemy_last = self.Enemy.Copy()
+
         self.Player.Direction = pr.Vector2(player_action.DirectionX, player_action.DirectionY)
         if player_action.IsShooting:
             shooting_direction = pr.Vector2(player_action.ShootingDirectionX, player_action.ShootingDirectionY)
@@ -50,6 +55,14 @@ class Game:
         self.Bullets = Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Player, self.Bullets)[1]
         self.Bullets = Collisions.CheckCollisionsOfPlayerLikeAndBullets(Collisions(), self.Enemy, self.Bullets)[1]
 
+        if player_last.HP > self.Player.HP:
+            self.Score -= 1
+        elif player_last.HP == self.Player.HP:
+            self.Score -= 0.0001
+
+        if enemy_last.HP > self.Enemy.HP:
+            self.Score += 10
+
     def DrawStats(self):
         pr.draw_text(f"{int(self.Player.HP)}/{int(self.Player.MaxHP)}", 100, 12, 25, pr.RED)
         text = f"{int(self.Enemy.HP)}/{int(self.Enemy.MaxHP)}"
@@ -79,6 +92,7 @@ class Game:
         self.Player = player
         self.Enemy = enemy
         self.Bullets = []
+        self.Score = 0
 
     def State(self) -> str:
         if pr.is_key_down(pr.KeyboardKey.KEY_ESCAPE):
